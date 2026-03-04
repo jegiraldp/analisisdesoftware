@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla detalle Casos de Uso</title>
+    <style>
+        :root {
+            --primary: #4a69bd;
+            --secondary: #079992;
+            --accent: #e67e22;
+            --bg: #f4f7f6;
+            --white: #ffffff;
+            --text: #2f3542;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #6a89cc);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+        }
+
+        section {
+            background: var(--white);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        /* Estilos de Tabla */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f8f9fa; color: var(--primary); width: 30%; }
+
+        /* Estilos de Flujos */
+        .alt-flow {
+            background-color: #fff5f5;
+            border-left: 4px solid #eb4d4b;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* Estilos del Quiz */
+        .quiz-container { background: #edf2f7; border: 2px solid var(--primary); }
+        .question { font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; }
+        .options { display: grid; gap: 10px; }
+        .option-btn {
+            background: white;
+            border: 1px solid #cbd5e0;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: left;
+        }
+        .option-btn:hover { background: #e2e8f0; }
+        .correct { background: #c6f6d5 !important; border-color: #38a169 !important; }
+        .incorrect { background: #fed7d7 !important; border-color: #e53e3e !important; }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .badge-store { background: #1abc9c; }
+        .badge-social { background: #3498db; }
+
+        @media (max-width: 600px) {
+            th { width: 40%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Documentación Detallada de Casos de Uso</h1>
+    <p>Desde la teoría hasta la práctica con ejemplos reales</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>1. Estructura de la Especificación</h2>
+        <p>Cada caso de uso debe documentarse para que el equipo de desarrollo sepa qué programar. Los elementos clave son:</p>
+        <ul>
+            <li><strong>Precondiciones:</strong> ¿Qué debe haber pasado antes?</li>
+            <li><strong>Flujo Básico:</strong> El camino ideal sin errores.</li>
+            <li><strong>Flujos Alternativos:</strong> Caminos opcionales o gestión de errores.</li>
+            <li><strong>Postcondiciones:</strong> ¿Cómo queda el sistema al final?</li>
+        </ul>
+    </section>
+
+    <section>
+        <span class="badge badge-store">Ejemplo: E-Commerce</span>
+        <h2>Caso de Uso: Realizar Pago</h2>
+        <table>
+            <tr><th>Actor</th><td>Cliente</td></tr>
+            <tr><th>Precondición</th><td>Carrito con productos y usuario logueado.</td></tr>
+            <tr><th>Flujo Básico</th>
+                <td>1. Sistema muestra total. <br> 2. Cliente confirma datos envío. <br> 3. Sistema procesa pago.</td>
+            </tr>
+            <tr><th>Alternativo</th>
+                <td><div class="alt-flow">A1: Tarjeta rechazada - El sistema pide otro método de pago.</div></td>
+            </tr>
+        </table>
+
+        
+
+        <span class="badge badge-social">Ejemplo: Red Social</span>
+        <h2>Caso de Uso: Publicar Foto</h2>
+        <table>
+            <tr><th>Actor</th><td>Usuario</td></tr>
+            <tr><th>Precondición</th><td>Acceso a la cámara/galería permitido.</td></tr>
+            <tr><th>Flujo Básico</th>
+                <td>1. Usuario elige foto. <br> 2. Sistema aplica filtros. <br> 3. Usuario pulsa "Publicar".</td>
+            </tr>
+            <tr><th>Alternativo</th>
+                <td><div class="alt-flow">A2: Formato no soportado - El sistema muestra aviso de error.</div></td>
+            </tr>
+        </table>
+
+        
+    </section>
+
+    <section style="background: #fffbe6; border-left: 6px solid #f1c40f;">
+        <h2>2. ¿Cómo encontrar Flujos Alternativos?</h2>
+        <p>Para no dejar cabos sueltos, aplica la técnica de las 3 C:</p>
+        <ul>
+            <li><strong>C</strong>ancelación: ¿Qué pasa si el usuario cierra la ventana?</li>
+            <li><strong>C</strong>onexión: ¿Qué pasa si falla el internet o la base de datos?</li>
+            <li><strong>C</strong>orrectitud: ¿Qué pasa si el dato ingresado es absurdo o inválido?</li>
+        </ul>
+    </section>
+
+    <section class="quiz-container">
+        <h2>3. Autoevaluación: ¿Cuánto sabes de UML?</h2>
+        <div id="quiz">
+            <div id="question-box">
+                <p class="question" id="q-text">Cargando pregunta...</p>
+                <div class="options" id="options">
+                    </div>
+            </div>
+            <p id="feedback" style="margin-top: 15px; font-weight: bold;"></p>
+            <p>Pregunta <span id="q-count">1</span> de 4</p>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const quizData = [
+        {
+            q: "¿Cuál es el propósito del 'Flujo Básico'?",
+            options: [
+                "Describir todos los errores posibles.",
+                "Mostrar el camino exitoso sin interrupciones.",
+                "Dibujar el diagrama de clases.",
+                "Definir los colores de la interfaz."
+            ],
+            correct: 1
+        },
+        {
+            q: "Si un usuario introduce una contraseña incorrecta, ¿dónde se documenta esto?",
+            options: [
+                "En la Precondición.",
+                "En el Nombre del Caso de Uso.",
+                "En un Flujo Alternativo o Excepción.",
+                "En la Postcondición."
+            ],
+            correct: 2
+        },
+        {
+            q: "¿Qué es una Postcondición?",
+            options: [
+                "Lo que el usuario hace después de usar el sistema.",
+                "El estado final del sistema tras terminar el caso de uso.",
+                "Un error que ocurre al principio.",
+                "La lista de actores secundarios."
+            ],
+            correct: 1
+        },
+        {
+            q: "En una tienda online, 'Stock insuficiente' es un ejemplo de:",
+            options: [
+                "Flujo Básico.",
+                "Actor Principal.",
+                "Flujo Alternativo / Excepción.",
+                "Requisito No Funcional."
+            ],
+            correct: 2
+        }
+    ];
+
+    let currentQ = 0;
+
+    function loadQuestion() {
+        const q = quizData[currentQ];
+        document.getElementById('q-text').innerText = q.q;
+        document.getElementById('q-count').innerText = currentQ + 1;
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+        document.getElementById('feedback').innerText = '';
+
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.classList.add('option-btn');
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index, btn);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(index, btn) {
+        const correct = quizData[currentQ].correct;
+        const btns = document.querySelectorAll('.option-btn');
+        
+        btns.forEach(b => b.disabled = true); // Bloquear botones
+
+        if (index === correct) {
+            btn.classList.add('correct');
+            document.getElementById('feedback').innerText = "¡Correcto! Excelente análisis.";
+        } else {
+            btn.classList.add('incorrect');
+            btns[correct].classList.add('correct');
+            document.getElementById('feedback').innerText = "Incorrecto. Revisa las notas de arriba.";
+        }
+
+        setTimeout(() => {
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz').innerHTML = "<h3>¡Quiz Completado!</h3><p>Has terminado el repaso de Casos de Uso. ¡Estás listo para el examen!</p><button onclick='location.reload()' style='padding:10px; cursor:pointer;'>Reiniciar</button>";
+            }
+        }, 2500);
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
