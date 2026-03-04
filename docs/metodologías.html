@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notas de Clase - Metodologías de Desarrollo de Software</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    margin:0;
+    background:#f5f7fb;
+    color:#2c3e50;
+}
+header{
+    background: linear-gradient(135deg,#4e73df,#1cc88a);
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+h1{margin:0;font-size:28px;}
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:30px auto;
+}
+.card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    transition:0.3s ease;
+}
+.card:hover{transform:translateY(-4px);} 
+h2{color:#4e73df;margin-top:0;}
+button{
+    background:#1cc88a;
+    border:none;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+}
+button:hover{background:#17a673;}
+.content{display:none;margin-top:15px;}
+ul{padding-left:20px;}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#e9ecef;
+    margin-top:40px;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Notas de Clase: Metodologías de Desarrollo de Software</h1>
+</header>
+
+<div class="container">
+
+<script>
+const metodologias = [
+{
+ nombre:"OOWS (Object-Oriented Web Solutions)",
+ descripcion:"Metodología orientada a la ingeniería web basada en modelos conceptuales orientados a objetos.",
+ fases:["Captura de requisitos","Modelado conceptual","Diseño navegacional","Implementación"],
+ artefactos:["Modelo de requisitos","Modelo de objetos","Modelo navegacional","Aplicación web implementada"]
+},
+{
+ nombre:"XP (Extreme Programming)",
+ descripcion:"Metodología ágil centrada en calidad del código, colaboración y respuesta rápida al cambio.",
+ fases:["Planificación","Diseño simple","Codificación","Pruebas continuas"],
+ artefactos:["Historias de usuario","Tarjetas CRC","Código con integración continua","Pruebas automatizadas"]
+},
+{
+ nombre:"Scrum",
+ descripcion:"Framework ágil basado en iteraciones llamadas Sprints.",
+ fases:["Sprint Planning","Desarrollo del Sprint","Sprint Review","Sprint Retrospective"],
+ artefactos:["Product Backlog","Sprint Backlog","Incremento de producto"]
+},
+{
+ nombre:"Personal Software Process (PSP)",
+ descripcion:"Metodología enfocada en mejorar la disciplina y calidad individual del desarrollador.",
+ fases:["Planificación personal","Diseño","Codificación","Revisión","Postmortem"],
+ artefactos:["Plan personal","Registro de tiempos","Registro de defectos","Informe de mejora"]
+},
+{
+ nombre:"Métrica V3",
+ descripcion:"Metodología estructurada para desarrollo y mantenimiento de sistemas de información.",
+ fases:["Estudio de viabilidad","Análisis","Diseño","Construcción","Implantación"],
+ artefactos:["Estudio de viabilidad","Modelo de datos","Diseño técnico","Sistema implementado"]
+},
+{
+ nombre:"Agile UP",
+ descripcion:"Versión ágil del Proceso Unificado.",
+ fases:["Incepción","Elaboración","Construcción","Transición"],
+ artefactos:["Visión del proyecto","Modelo de arquitectura","Incrementos funcionales","Producto liberado"]
+},
+{
+ nombre:"Proceso Unificado (UP/RUP)",
+ descripcion:"Metodología iterativa basada en casos de uso y arquitectura.",
+ fases:["Inicio","Elaboración","Construcción","Transición"],
+ artefactos:["Documento de visión","Modelo de casos de uso","Arquitectura base","Release final"]
+},
+{
+ nombre:"WebML",
+ descripcion:"Metodología para diseño conceptual de aplicaciones web basada en modelos.",
+ fases:["Modelado de datos","Modelado hipermedia","Diseño de presentación","Implementación"],
+ artefactos:["Modelo entidad-relación","Modelo hipermedia","Plantillas de interfaz","Aplicación web"]
+},
+{
+ nombre:"SAFe (Scaled Agile Framework)",
+ descripcion:"Framework para escalar prácticas ágiles a nivel empresarial.",
+ fases:["Program Increment Planning","Ejecución","System Demo","Inspect & Adapt"],
+ artefactos:["Program Backlog","PI Objectives","Incremento integrado","Métricas de mejora"]
+},
+{
+ nombre:"Lean Software Development",
+ descripcion:"Metodología basada en principios Lean para eliminar desperdicios.",
+ fases:["Identificar valor","Mapear flujo","Crear flujo","Mejora continua"],
+ artefactos:["Mapa de flujo de valor","Backlog priorizado","Entregas incrementales","Indicadores de eficiencia"]
+},
+{
+ nombre:"TDD (Test-Driven Development)",
+ descripcion:"Práctica de desarrollo guiada por pruebas automatizadas.",
+ fases:["Escribir prueba","Codificar solución mínima","Refactorizar"],
+ artefactos:["Casos de prueba","Código funcional","Código refactorizado"]
+},
+{
+ nombre:"Scrumban",
+ descripcion:"Combinación de Scrum y Kanban.",
+ fases:["Planificación ligera","Gestión visual","Entrega continua","Mejora continua"],
+ artefactos:["Tablero híbrido","Backlog priorizado","Incrementos frecuentes","Métricas de flujo"]
+},
+{
+ nombre:"Crystal",
+ descripcion:"Familia de metodologías ágiles adaptadas al tamaño y criticidad del proyecto.",
+ fases:["Exploración","Planificación","Iteraciones","Entrega"],
+ artefactos:["Historias","Versiones incrementales","Lecciones aprendidas"]
+},
+{
+ nombre:"RAD (Rapid Application Development)",
+ descripcion:"Metodología orientada a prototipado rápido y ciclos cortos.",
+ fases:["Planificación","Diseño de usuario","Construcción","Cutover"],
+ artefactos:["Prototipos","Modelos funcionales","Aplicación final"]
+},
+{
+ nombre:"DDD (Domain-Driven Design)",
+ descripcion:"Enfoque centrado en el modelado profundo del dominio del negocio.",
+ fases:["Exploración del dominio","Modelado","Implementación","Refinamiento"],
+ artefactos:["Modelo de dominio","Lenguaje ubicuo","Agregados","Código alineado al dominio"]
+},
+{
+ nombre:"OO-Method",
+ descripcion:"Metodología orientada a objetos con enfoque en modelado conceptual ejecutable.",
+ fases:["Modelo conceptual","Modelo dinámico","Modelo funcional","Generación automática"],
+ artefactos:["Modelo de clases","Modelo de estados","Modelo de servicios","Aplicación generada automáticamente"]
+}
+];
+
+function crearCards(){
+ const container=document.querySelector('.container');
+ metodologias.forEach(m=>{
+   const card=document.createElement('div');
+   card.className='card';
+   card.innerHTML=`
+   <h2>${m.nombre}</h2>
+   <p>${m.descripcion}</p>
+   <button onclick="toggleContent(this)">Ver detalles</button>
+   <div class="content">
+     <h4>Fases:</h4>
+     <ul>${m.fases.map(f=>`<li>${f}</li>`).join('')}</ul>
+     <h4>Artefactos:</h4>
+     <ul>${m.artefactos.map(a=>`<li>${a}</li>`).join('')}</ul>
+   </div>`;
+   container.appendChild(card);
+ });
+}
+
+function toggleContent(btn){
+ const content=btn.nextElementSibling;
+ content.style.display=content.style.display==='block'?'none':'block';
+}
+
+window.onload=crearCards;
+</script>
+
+</div>
+
+<footer>
+© 2026 - Ingeniería de Software
+</footer>
+
+</body>
+</html>
