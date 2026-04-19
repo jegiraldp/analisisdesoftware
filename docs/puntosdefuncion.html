@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Estimación de Software con Puntos de Función</title>
+
+<style>
+
+body{
+font-family: "Segoe UI", Arial, sans-serif;
+margin:40px;
+background:#f5f7fb;
+color:#333;
+line-height:1.6;
+}
+
+h1,h2,h3{
+color:#1f4e79;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin:20px 0;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#1f4e79;
+color:white;
+}
+
+.section{
+margin-top:40px;
+}
+
+.example{
+background:#eef4ff;
+padding:20px;
+border-left:6px solid #4a7bd0;
+margin:20px 0;
+}
+
+.calc{
+background:#f3f8ff;
+padding:20px;
+border-radius:8px;
+margin-top:20px;
+}
+
+input{
+padding:6px;
+margin:4px;
+width:70px;
+}
+
+button{
+background:#1f4e79;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#163a59;
+}
+
+.result{
+margin-top:15px;
+font-weight:bold;
+color:#0b5394;
+}
+
+.footer{
+margin-top:50px;
+font-size:14px;
+color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Método de Estimación de Software: Puntos de Función</h1>
+
+<p>
+El método de <b>Puntos de Función (Function Points)</b> es una técnica de estimación utilizada
+para medir el tamaño funcional de un software basado en las funcionalidades
+que el sistema ofrece al usuario.
+</p>
+
+<p>
+El estándar más usado es definido por la organización
+<b>IFPUG (International Function Points Users Group)</b>.
+</p>
+
+<div class="section">
+
+<h2>Pasos del método de estimación</h2>
+
+<h3>1. Estimar el tamaño del sistema</h3>
+
+<p>Se identifican los tipos de funciones del sistema y se cuentan.</p>
+
+<ul>
+<li><b>EI (External Input)</b>: entradas externas al sistema.</li>
+<li><b>EO (External Output)</b>: salidas generadas por el sistema.</li>
+<li><b>EQ (External Query)</b>: consultas simples.</li>
+<li><b>ILF (Internal Logical File)</b>: datos internos del sistema.</li>
+<li><b>EIF (External Interface File)</b>: datos externos usados por el sistema.</li>
+</ul>
+
+<h3>2. Estimar el esfuerzo</h3>
+
+<p>
+Se usa la productividad del equipo.  
+En este ejemplo supondremos:
+</p>
+
+<p><b>1 Punto de Función = 1 día de trabajo</b></p>
+
+<h3>3. Estimar duración</h3>
+
+<p>
+La duración del proyecto se calcula usando:
+</p>
+
+<p><b>Duración = Tamaño (PF) / Productividad</b></p>
+
+</div>
+
+<div class="section">
+
+<h2>Tipos de funciones</h2>
+
+<ul>
+
+<li>
+<b>EI – External Input</b><br>
+Entradas de datos al sistema.<br>
+Ejemplo: pantallas de ingreso de datos.
+</li>
+
+<li>
+<b>EO – External Output</b><br>
+Información procesada generada por el sistema.<br>
+Ejemplo: informes, reportes, gráficas, listados.
+</li>
+
+<li>
+<b>EQ – External Query</b><br>
+Consultas simples sin procesamiento complejo.<br>
+Ejemplo: buscar o listar registros.
+</li>
+
+<li>
+<b>ILF – Internal Logical File</b><br>
+Datos almacenados dentro del sistema.<br>
+Ejemplo: tablas de base de datos o archivos planos.
+</li>
+
+<li>
+<b>EIF – External Interface File</b><br>
+Datos mantenidos por otro sistema externo.<br>
+Ejemplo: base de datos externa o sistema de terceros.
+</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h2>Pesos estándar IFPUG</h2>
+
+<table>
+
+<tr>
+<th>Tipo</th>
+<th>Baja</th>
+<th>Media</th>
+<th>Alta</th>
+</tr>
+
+<tr>
+<td>EI</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+</tr>
+
+<tr>
+<td>EO</td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+</tr>
+
+<tr>
+<td>EQ</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+</tr>
+
+<tr>
+<td>ILF</td>
+<td>7</td>
+<td>10</td>
+<td>15</td>
+</tr>
+
+<tr>
+<td>EIF</td>
+<td>5</td>
+<td>7</td>
+<td>10</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+
+<h2>Cálculo de Puntos de Función</h2>
+
+<p>
+
+Primero se calcula:
+
+<b>PFSA (Puntos de Función Sin Ajustar)</b>
+
+</p>
+
+<p>
+Luego se calcula el factor de ajuste.
+</p>
+
+<h3>Factor de Ajuste</h3>
+
+<p>
+
+FA = (GTI × 0.01) + 0.65
+
+</p>
+
+<p>
+
+<b>GTI = Grado Total de Influencia</b>
+
+</p>
+
+<p>
+
+El GTI es la suma de 14 características generales del sistema
+(comunicaciones, procesamiento distribuido, seguridad, etc.),
+cada una evaluada entre 0 y 5.
+
+<section>
+
+<h2>Las 14 Características Generales del Sistema (GSC)</h2>
+
+<p>Cada característica se evalúa de <b>0 a 5</b>.</p>
+
+<table>
+
+<tr>
+<th>#</th>
+<th>Característica</th>
+<th>Descripción</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Comunicación de datos</td>
+<td>Uso de redes o comunicación externa</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Procesamiento distribuido</td>
+<td>Procesamiento en varios sistemas</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Rendimiento</td>
+<td>Requisitos de performance</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Configuración del sistema</td>
+<td>Restricciones del hardware</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Volumen de transacciones</td>
+<td>Cantidad de transacciones</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Entrada de datos en línea</td>
+<td>Ingreso interactivo de datos</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Eficiencia del usuario</td>
+<td>Facilidad de uso</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Actualización en línea</td>
+<td>Actualización inmediata de datos</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Procesamiento complejo</td>
+<td>Lógica compleja</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Reusabilidad</td>
+<td>Componentes reutilizables</td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>Facilidad de instalación</td>
+<td>Instalación del sistema</td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>Facilidad de operación</td>
+<td>Mantenimiento y operación</td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>Múltiples sitios</td>
+<td>Uso en varios lugares</td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>Facilidad de cambios</td>
+<td>Capacidad de evolución del sistema</td>
+</tr>
+
+</table>
+
+</section>
+
+
+</p>
+
+<p>
+
+Finalmente:
+
+</p>
+
+<p>
+
+<b>PF = PFSA × FA</b>
+
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>Conversión a Líneas de Código</h2>
+
+<table>
+
+<tr>
+<th>Lenguaje</th>
+<th>Líneas de código por PF</th>
+</tr>
+
+<tr>
+<td>Java</td>
+<td>≈ 53 LOC</td>
+</tr>
+
+<tr>
+<td>C</td>
+<td>≈ 128 LOC</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>≈ 42 LOC</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+
+<h2>Ejemplo 1 – Complejidad Media</h2>
+
+<div class="example">
+
+Sistema con:<br/>
+
+EI = 10 <br/> 
+EO = 8  <br/>
+EQ = 6  <br/>
+ILF = 4  <br/>
+EIF = 2  <br/>
+
+Pesos medios.<br/>
+
+Cálculo PFSA:<br/>
+
+PFSA =
+(10×4) +
+(8×5) +
+(6×4) +
+(4×10) +
+(2×7)<br/>
+
+PFSA =
+
+40 + 40 + 24 + 40 + 14<br/>
+
+<b>PFSA = 158</b>
+
+Supongamos:<br/>
+
+GTI = 35<br/>
+
+FA = (35×0.01) + 0.65  <br/>
+FA = 1.00
+
+PF = 158 × 1.00<br/>
+
+<b>PF = 158</b><br/>
+
+Conversión a Java:
+
+158 × 53 =
+
+<b>8374 líneas de código</b><br/>
+
+Esfuerzo:
+
+158 PF → 158 días<br/>
+
+Duración:
+
+<b>158 días de desarrollo</b>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Ejemplo 2 – Complejidad Alta</h2>
+
+<div class="example">
+
+Sistema con:<br/>
+
+EI = 12  <br/>
+EO = 10  <br/>
+EQ = 8  <br/>
+ILF = 6  <br/>
+EIF = 3  <br/>
+
+Pesos altos.<br/>
+
+PFSA =
+
+(12×6) +
+(10×7) +
+(8×6) +
+(6×15) +
+(3×10)<br/>
+
+PFSA =
+
+72 + 70 + 48 + 90 + 30<br/>
+
+<b>PFSA = 310</b>
+
+<br/>Supongamos:
+
+GTI = 45<br/>
+
+FA = (45×0.01) + 0.65  <br/>
+FA = 1.10<br/>
+
+PF =
+
+310 × 1.10<br/>
+
+<b>PF = 341</b><br/>
+
+Líneas de código Java:
+
+341 × 53 =
+
+<b>18,073 LOC</b><br/>
+
+Esfuerzo:
+
+341 PF → 341 días<br/>
+
+Duración estimada:<br/>
+
+<b>341 días</b>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Calculadora de Puntos de Función</h2>
+
+<div class="calc">
+
+<h3>Ingresar cantidad de funciones (complejidad media)</h3>
+
+EI <input id="ei" type="number" value="0">
+
+EO <input id="eo" type="number" value="0">
+
+EQ <input id="eq" type="number" value="0">
+
+ILF <input id="ilf" type="number" value="0">
+
+EIF <input id="eif" type="number" value="0">
+
+<br><br>
+
+GTI <input id="gti" type="number" value="35">
+
+<br><br>
+
+<button onclick="calcular()">Calcular</button>
+
+<div class="result" id="resultado"></div>
+
+</div>
+
+</div>
+
+<div class="footer">
+Notas de clase – Análisis y Estimación de Software
+</div>
+
+</div>
+
+<script>
+
+function calcular(){
+
+let ei = parseInt(document.getElementById("ei").value) || 0
+let eo = parseInt(document.getElementById("eo").value) || 0
+let eq = parseInt(document.getElementById("eq").value) || 0
+let ilf = parseInt(document.getElementById("ilf").value) || 0
+let eif = parseInt(document.getElementById("eif").value) || 0
+let gti = parseInt(document.getElementById("gti").value) || 0
+
+// pesos medios IFPUG
+
+let pfsa =
+(ei*4) +
+(eo*5) +
+(eq*4) +
+(ilf*10) +
+(eif*7)
+
+let fa = (gti*0.01) + 0.65
+
+let pf = pfsa * fa
+
+let loc = pf * 53
+
+let esfuerzo = pf
+
+document.getElementById("resultado").innerHTML =
+"PFSA = " + pfsa.toFixed(2) +
+"<br>FA = " + fa.toFixed(2) +
+"<br>Puntos de Función = " + pf.toFixed(2) +
+"<br>Líneas de código (Java) = " + loc.toFixed(0) +
+"<br>Esfuerzo estimado = " + esfuerzo.toFixed(0) + " días"
+
+}
+
+</script>
+
+</body>
+</html>
