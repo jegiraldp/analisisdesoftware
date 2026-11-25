@@ -1,633 +1,530 @@
 <!DOCTYPE html>
-
 <html lang="es">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SCRUM</title>
-
-    <style>
-
-        :root {
-
-            --bg-color: #fdfaf6;
-
-            --primary: #fcf4dd; /* Rosa pastel */
-
-            --secondary: #e2f0cb; /* Verde pastel */
-
-            --accent: #fcf4dd; /* Crema pastel */
-
-            --info: #dcf2ff; /* Celeste pastel */
-
-            --mapping: #f0e1ff; /* Lavanda pastel */
-
-            --text-color: #555;
-
-            --white: #ffffff;
-
-            --shadow: 0 4px 15px rgba(0,0,0,0.05);
-
-        }
-
-
-
-        body {
-
-            font-family: 'Segoe UI', sans-serif;
-
-            background-color: var(--bg-color);
-
-            color: var(--text-color);
-
-            line-height: 1.6;
-
-            margin: 0;
-
-            padding: 0;
-
-        }
-
-
-
-        header {
-
-            background-color: var(--primary);
-
-            padding: 2.5rem;
-
-            text-align: center;
-
-            box-shadow: var(--shadow);
-
-        }
-
-
-
-        nav {
-
-            position: sticky;
-
-            top: 0;
-
-            background: var(--white);
-
-            padding: 12px;
-
-            display: flex;
-
-            justify-content: center;
-
-            gap: 15px;
-
-            z-index: 1000;
-
-            box-shadow: var(--shadow);
-
-            flex-wrap: wrap;
-
-        }
-
-
-
-        nav a {
-
-            text-decoration: none;
-
-            color: #777;
-
-            font-weight: 600;
-
-            font-size: 0.85rem;
-
-            padding: 8px 15px;
-
-            border-radius: 12px;
-
-            transition: all 0.3s;
-
-        }
-
-
-
-        nav a:hover {
-
-            background-color: var(--primary);
-
-            color: white;
-
-        }
-
-
-
-        .container {
-
-            max-width: 1000px;
-
-            margin: 2rem auto;
-
-            padding: 0 20px;
-
-        }
-
-
-
-        section {
-
-            background: var(--white);
-
-            margin-bottom: 2.5rem;
-
-            padding: 2.5rem;
-
-            border-radius: 20px;
-
-            box-shadow: var(--shadow);
-
-            border-top: 6px solid var(--primary);
-
-        }
-
-
-
-        h2 {
-
-            color: #d881a7;
-
-            border-bottom: 2px solid var(--accent);
-
-            padding-bottom: 10px;
-
-        }
-
-
-
-        h3 { color: #888; margin-top: 1.5rem; }
-
-
-
-        .roles-grid {
-
-            display: grid;
-
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-
-            gap: 20px;
-
-            margin: 20px 0;
-
-        }
-
-
-
-        .role-card {
-
-            background: var(--info);
-
-            padding: 20px;
-
-            border-radius: 15px;
-
-            border: 1px solid #e1f0ff;
-
-            text-align: center;
-
-        }
-
-
-
-        .example-box {
-
-            background-color: #fafafa;
-
-            border: 1px solid #eee;
-
-            padding: 15px;
-
-            border-left: 5px solid var(--accent);
-
-            margin: 15px 0;
-
-        }
-
-
-
-        table {
-
-            width: 100%;
-
-            border-collapse: collapse;
-
-            margin: 20px 0;
-
-        }
-
-
-
-        th, td {
-
-            padding: 12px;
-
-            border-bottom: 1px solid #f0f0f0;
-
-            text-align: left;
-
-        }
-
-
-
-        th { background-color: var(--accent); color: #886d1d; }
-
-
-
-        .hierarchy-box {
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 10px;
-
-            margin: 20px 0;
-
-        }
-
-
-
-        .h-item {
-
-            padding: 12px 20px;
-
-            border-radius: 8px;
-
-            font-weight: bold;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-        }
-
-
-
-        .h-epic { background-color: #f9d5e5; width: 100%; }
-
-        .h-story { background-color: #dcf2ff; width: 85%; margin-left: 5%; }
-
-        .h-act { background-color: #fcf4dd; width: 70%; margin-left: 10%; }
-
-
-
-        .scrum-process {
-
-            background: #fff9fb;
-
-            border: 2px dashed #f9d5e5;
-
-            padding: 20px;
-
-            border-radius: 15px;
-
-            margin-top: 10px;
-
-        }
-
-
-
-        footer {
-
-            text-align: center;
-
-            padding: 3rem;
-
-            color: #bbb;
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notas de clase | Curso de Scrum</title>
+<style>
+:root{
+  --azul:#174ea6; --azul-claro:#e8f0fe; --rojo:#d93025; --rojo-claro:#fce8e6;
+  --amarillo:#fbbc04; --amarillo-claro:#fff7db; --verde:#188038;
+  --tinta:#202124; --gris:#5f6368; --fondo:#f5f7fb; --borde:#dfe3eb; --blanco:#fff;
+  --sombra:0 8px 24px rgba(30,50,90,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--borde);padding:24px 16px}
+.brand{display:flex;align-items:center;gap:10px;margin:0 8px 22px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand strong{display:block;font-size:15px;line-height:1.2}.brand small{color:var(--gris)}
+.nav-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:800;margin:22px 10px 8px}
+nav a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:9px;text-decoration:none;color:#3c4043;font-size:13px;line-height:1.35;margin:2px 0}
+nav a:hover,nav a.active{background:var(--azul-claro);color:var(--azul);font-weight:700}
+nav a span{font-weight:800;min-width:22px}
+main{max-width:1160px;width:100%;padding:42px clamp(20px,5vw,72px) 80px;margin:auto}
+.hero{background:linear-gradient(120deg,#174ea6,#2875d0);color:white;padding:38px;border-radius:20px;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:35px solid rgba(255,255,255,.12);border-radius:50%;right:-55px;top:-90px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800;opacity:.85}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:10px 0 14px}
+.hero p{max-width:720px;margin:0;color:#edf3ff}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 11px;border-radius:99px;font-size:13px}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 38px}
+.stat{background:#fff;border:1px solid var(--borde);border-radius:13px;padding:16px}
+.stat b{display:block;font-size:23px;color:var(--azul)}.stat small{color:var(--gris)}
+section.unit{margin:48px 0;scroll-margin-top:22px}
+.unit-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.unit-num{flex:0 0 48px;height:48px;border-radius:14px;background:var(--azul);color:white;display:grid;place-items:center;font-size:19px;font-weight:800}
+h2{font-size:28px;line-height:1.2;margin:2px 0 6px;color:#172b4d}
+.subtitle{color:var(--gris);margin:0}
+h3{font-size:19px;color:var(--azul);margin:28px 0 10px}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:9px 0}
+.card{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 3px 12px rgba(30,50,90,.035)}
+.callout{border-left:4px solid var(--amarillo);background:var(--amarillo-claro);padding:14px 17px;border-radius:0 10px 10px 0;margin:16px 0}
+.note{border-left:4px solid var(--azul);background:var(--azul-claro);padding:14px 17px;border-radius:0 10px 10px 0;margin:16px 0}
+.warning{border-left:4px solid var(--rojo);background:var(--rojo-claro);padding:14px 17px;border-radius:0 10px 10px 0;margin:16px 0}
+ul,ol{padding-left:24px}li{margin:5px 0}
+.diagram{background:#fff;border:1px solid var(--borde);border-radius:15px;padding:16px;margin:20px 0;overflow:hidden}
+.diagram figcaption{font-size:13px;color:var(--gris);text-align:center;margin-top:8px}
+svg{width:100%;height:auto;display:block;max-height:310px}
+.svgtext{font:14px system-ui,sans-serif;fill:#202124}.svgsmall{font:12px system-ui,sans-serif;fill:#3c4043}.svgwhite{fill:#fff;font: bold 14px system-ui,sans-serif}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini{border:1px solid var(--borde);border-radius:12px;padding:15px;background:#fff}
+.mini h4{margin:0 0 7px;color:var(--azul)}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--borde);border-radius:12px;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:580px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{background:var(--azul-claro);color:#173f7a;font-size:13px}
+tr:last-child td{border-bottom:0}
+.exercise{background:#fff;border:1px dashed #9aaed0;border-radius:14px;padding:18px;margin:20px 0}
+.exercise h3{margin:0 0 8px;color:#174ea6}
+details{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 15px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;color:#174ea6}
+.checklist label{display:flex;gap:9px;margin:8px 0;align-items:flex-start}
+.checklist input{margin-top:5px;accent-color:var(--azul)}
+.footer{border-top:1px solid var(--borde);margin-top:60px;padding-top:20px;color:var(--gris);font-size:13px}
+.topbar{display:none}
+button{border:0;background:var(--azul);color:#fff;border-radius:9px;padding:9px 13px;cursor:pointer;font-weight:700}
+button:hover{background:#103b80}
+.progress{height:6px;background:#e8ebf2;border-radius:9px;overflow:hidden;margin:10px 0 18px}
+.progress div{height:100%;width:0;background:var(--amarillo);transition:width .2s}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;left:-300px;width:280px;transition:left .25s;box-shadow:var(--sombra)}
+ .sidebar.open{left:0}.topbar{display:flex;position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid var(--borde);padding:10px 16px;align-items:center;gap:12px}
+ main{padding:24px 18px 60px}.intro-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){.two-col,.three-col{grid-template-columns:1fr}.hero{padding:26px 22px}.unit-head{gap:11px}.unit-num{flex-basis:40px;height:40px}h2{font-size:23px}}
+@media print{
+ .sidebar,.topbar,button{display:none!important}.layout{display:block}main{max-width:none;padding:0 10mm}
+ body{background:white;font-size:11pt}.hero{background:#174ea6!important;print-color-adjust:exact}
+ .card,.diagram,.mini{break-inside:avoid;box-shadow:none}section.unit{break-before:page}
+}
+</style>
 </head>
-
 <body>
-
-
-
-<header>
-
-    <h1>Ingeniería de Software Ágil</h1>
-
-    <p>Roles, Historias de Usuario y Artefactos en SCRUM</p>
-
-</header>
-
-
-
-<nav>
-
-    <a href="#roles">Roles</a>
-
-    <a href="#hu">Historias de Usuario</a>
-
-    <a href="#mapping">User Story Mapping</a>
-
-    <a href="#eventos">Eventos</a>
-
-    <a href="#artefactos">Artefactos</a>
-
-</nav>
-
-
-
-<div class="container">
-
-
-
-    <section id="roles">
-
-        <h2>1. Roles en el Scrum Team</h2>
-
-        <div class="roles-grid">
-
-            <div class="role-card">
-
-                <strong>Product Owner (PO)</strong>
-
-                <p><small>Maximiza el valor del producto y gestiona el Product Backlog.</small></p>
-
-            </div>
-
-            <div class="role-card" style="background: var(--secondary);">
-
-                <strong>Scrum Master</strong>
-
-                <p><small>Líder que sirve al equipo y elimina impedimentos.</small></p>
-
-            </div>
-
-            <div class="role-card" style="background: var(--mapping);">
-
-                <strong>Team</strong>
-
-                <p><small>Personas comprometidas a crear el Incremento útil cada Sprint.</small></p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <section id="hu" style="border-top: 6px solid var(--info);">
-
-        <h2>2. Historias de Usuario (HU)</h2>
-
-        <p>Breve descripción de una funcionalidad contada desde la perspectiva del usuario.</p>
-
-        
-
-        
-
-        <h3>Buenas Prácticas (Modelo INVEST)</h3>
-
-        <ul>
-
-            <li><strong>I</strong>ndependiente, <strong>N</strong>egociable, <strong>V</strong>aliosa, <strong>E</strong>stimable, <strong>S</strong>mall (Pequeña), <strong>T</strong>esteable.</li>
-
-            <li>Utilizar la estructura: "Como [rol], quiero [acción], para [beneficio]".</li>
-
-        </ul>
-
-
-
-        <div class="example-box">
-
-            <strong>Ejemplos:</strong>
-
-            <ol>
-
-                <li>Como <em>Cliente</em>, quiero <em>filtrar productos por precio</em>, para <em>encontrar lo que se ajuste a mi presupuesto</em>.</li>
-
-                <li>Como <em>Administrador</em>, quiero <em>suspender cuentas de usuario</em>, para <em>mantener la seguridad de la plataforma</em>.</li>
-
-                <li>Como <em>Vendedor</em>, quiero <em>ver un historial de mis ventas</em>, para <em>llevar control de mis comisiones</em>.</li>
-
-            </ol>
-
-        </div>
-
-
-
-        <h3>Plantilla de Documentación de HU</h3>
-
-        <table>
-
-            <tr>
-
-                <th colspan="2" style="background-color: var(--accent);">HU-05: Filtrado de Productos</th>
-
-            </tr>
-
-            <tr>
-
-                <td><strong>Como:</strong> Cliente</td>
-
-                <td><strong>Quiero:</strong> Filtrar por categorías</td>
-
-            </tr>
-
-            <tr>
-
-                <td colspan="2"><strong>Para:</strong> No perder tiempo viendo productos que no me interesan.</td>
-
-            </tr>
-
-            <tr>
-
-                <td colspan="2">
-
-                    <strong>Criterios de Aceptación:</strong><br>
-
-                    - El sistema muestra un menú lateral con las categorías disponibles.<br>
-
-                    - Al seleccionar una categoría, la lista de productos se actualiza instantáneamente.
-
-                </td>
-
-            </tr>
-
-        </table>
-
-    </section>
-
-
-
-    <section id="mapping" style="border-top: 6px solid var(--mapping);">
-
-        <h2>3. User Story Mapping</h2>
-
-        <p>Técnica visual que toma como insumo los <strong>Requisitos Funcionales y No Funcionales</strong>.</p>
-
-        
-
-        <div class="hierarchy-box">
-
-            <div class="h-item h-epic">
-
-                <span>1. Épica</span>
-
-                <small>Nivel Estratégico / Gran funcionalidad</small>
-
-            </div>
-
-            <div class="h-item h-story">
-
-                <span>2. Historia de Usuario</span>
-
-                <small>Nivel de Valor / Entregable del Sprint</small>
-
-            </div>
-
-            <div class="h-item h-act">
-
-                <span>3. Actividad / Tarea</span>
-
-                <small>Nivel Operativo / Desglose técnico</small>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <section id="eventos">
-
-        <h2>4. Eventos (Ceremonias)</h2>
-
-        <p>Son bloques de tiempo (time-boxed) diseñados para crear regularidad y minimizar reuniones no definidas.</p>
-
-
-
-        <h3>Documentación en Tabla de Eventos</h3>
-
-        <table>
-
-            <tr>
-
-                <th>Evento</th>
-
-                <th>Duración Máx.</th>
-
-                <th>Propósito Principal</th>
-
-            </tr>
-
-            <tr>
-
-                <td><strong>Sprint</strong></td>
-
-                <td>1 mes o menos</td>
-
-                <td>Contenedor de todos los demás eventos. Creación del Incremento.</td>
-
-            </tr>
-
-            <tr>
-
-                <td><strong>Sprint Planning</strong></td>
-
-                <td>8h (Sprint 1 mes)</td>
-
-                <td>¿Qué se hará y cómo se hará en este Sprint?</td>
-
-            </tr>
-
-            <tr>
-
-                <td><strong>Daily Scrum</strong></td>
-
-                <td>15 min</td>
-
-                <td>Inspeccionar el progreso hacia el Sprint Goal y ajustar el plan diario.</td>
-
-            </tr>
-
-            <tr>
-
-                <td><strong>Sprint Review</strong></td>
-
-                <td>4h (Sprint 1 mes)</td>
-
-                <td>Presentar resultados a los interesados y colaborar en qué hacer después.</td>
-
-            </tr>
-
-        </table>
-
-    </section>
-
-
-
-    <section id="artefactos" style="border-top: 6px solid var(--info);">
-
-        <h2>5. Artefactos y sus Compromisos</h2>
-
-        <p>Representan trabajo o valor para proporcionar transparencia.</p>
-
-
-
-        <div class="scrum-process">
-
-            <strong>1. Product Backlog:</strong> Lista ordenada de todo lo que se conoce que es necesario en el producto. (Compromiso: <em>Product Goal</em>).<br><br>
-
-            <strong>2. Sprint Backlog:</strong> Conjunto de elementos del Product Backlog seleccionados para el Sprint. (Compromiso: <em>Sprint Goal</em>).<br><br>
-
-            <strong>3. Incremento:</strong> La suma de todos los elementos del Product Backlog completados durante el Sprint. (Compromiso: <em>Definition of Done</em>).
-
-        </div>
-
-
-
-        <h3>Ejemplos de Aplicación</h3>
-
-        <div class="example-box">
-
-            <ul>
-
-                <li><strong>Product Goal:</strong> "Llegar a 10,000 usuarios activos en la app móvil para fin de año".</li>
-
-                <li><strong>Sprint Goal:</strong> "Habilitar el proceso de registro mediante redes sociales".</li>
-
-                <li><strong>Definition of Done (DoD):</strong> "Código revisado, pruebas unitarias al 100% y documentación técnica actualizada".</li>
-
-            </ul>
-
-        </div>
-
-    </section>
-
-
-
+<div class="topbar"><button id="menuBtn" aria-label="Abrir menú">☰ Temario</button><strong>Curso de Scrum</strong></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><div><small>Notas de clase</small></div></div>
+  <div class="nav-label">Introducción</div>
+  <nav id="nav">
+    
+    <a href="#unidad1"><span>01</span>Manifiesto Ágil</a>
+    <a href="#unidad2"><span>02</span>Fundamentos de Scrum</a>
+    <a href="#unidad3"><span>03</span>Roles y responsabilidades</a>
+    <a href="#unidad4"><span>04</span>Eventos de Scrum</a>
+    <a href="#unidad5"><span>05</span>Artefactos y compromisos</a>
+    <a href="#unidad6"><span>06</span>Requisitos y planificación</a>
+    <a href="#unidad7"><span>07</span>Seguimiento y herramientas</a>
+    
+    <a href="#glosario"><span>✦</span>Glosario y evaluación</a>
+  </nav>
+  
+  
+</aside>
+
+<main>
+<section id="inicio">
+ <header class="hero">
+  
+  <h1>Scrum: gestión ágil de proyectos</h1>
+  
+ </header>
+
+ 
+</section>
+
+<section class="unit" id="unidad1">
+ <div class="unit-head"><div class="unit-num">01</div><div><h2>Manifiesto Ágil y fundamentos de la agilidad</h2><p class="subtitle">Comprender por qué surge la agilidad y qué mentalidad propone.</p></div></div>
+ <h3>1.1 Contexto: del desarrollo tradicional al desarrollo ágil</h3>
+ <p>En proyectos de software, los requisitos pueden cambiar mientras se construye la solución. Los enfoques predictivos suelen intentar definir gran parte del alcance, el tiempo y el costo al inicio. Esto puede ser útil cuando existe estabilidad, pero resulta difícil cuando hay incertidumbre, cambios frecuentes o necesidad de recibir retroalimentación temprana.</p>
+ <p>Los enfoques ágiles proponen trabajar en ciclos cortos, entregar resultados verificables y ajustar el rumbo a partir del aprendizaje. No significan trabajar sin planificación ni documentación: buscan que estas actividades tengan un propósito y aporten valor.</p>
+ <figure class="diagram">
+  <svg viewBox="0 0 760 220" role="img" aria-label="Comparación entre enfoque secuencial e iterativo">
+   <text x="20" y="28" class="svgtext" font-weight="bold">Enfoque secuencial</text>
+   <g transform="translate(20 45)"><rect width="130" height="48" rx="8" fill="#e8f0fe" stroke="#174ea6"/><text x="65" y="29" text-anchor="middle" class="svgtext">Requisitos</text><path d="M132 24h28m-7 -6 7 6 -7 6" stroke="#174ea6" fill="none" stroke-width="2"/><rect x="165" width="130" height="48" rx="8" fill="#fff7db" stroke="#d99b00"/><text x="230" y="29" text-anchor="middle" class="svgtext">Diseño</text><path d="M297 24h28m-7 -6 7 6 -7 6" stroke="#174ea6" fill="none" stroke-width="2"/><rect x="330" width="130" height="48" rx="8" fill="#fce8e6" stroke="#d93025"/><text x="395" y="29" text-anchor="middle" class="svgtext">Construcción</text><path d="M462 24h28m-7 -6 7 6 -7 6" stroke="#174ea6" fill="none" stroke-width="2"/><rect x="495" width="130" height="48" rx="8" fill="#e6f4ea" stroke="#188038"/><text x="560" y="29" text-anchor="middle" class="svgtext">Entrega</text></g>
+   <text x="20" y="130" class="svgtext" font-weight="bold">Enfoque ágil</text>
+   <g transform="translate(20 145)"><rect width="155" height="48" rx="8" fill="#e8f0fe" stroke="#174ea6"/><text x="77" y="20" text-anchor="middle" class="svgsmall">Planificar</text><text x="77" y="36" text-anchor="middle" class="svgsmall">y construir</text><path d="M157 24h23m-7 -6 7 6 -7 6" stroke="#174ea6" fill="none" stroke-width="2"/><rect x="185" width="155" height="48" rx="8" fill="#fff7db" stroke="#d99b00"/><text x="262" y="20" text-anchor="middle" class="svgsmall">Entregar</text><text x="262" y="36" text-anchor="middle" class="svgsmall">un incremento</text><path d="M342 24h23m-7 -6 7 6 -7 6" stroke="#174ea6" fill="none" stroke-width="2"/><rect x="370" width="155" height="48" rx="8" fill="#e6f4ea" stroke="#188038"/><text x="447" y="20" text-anchor="middle" class="svgsmall">Obtener</text><text x="447" y="36" text-anchor="middle" class="svgsmall">retroalimentación</text><path d="M527 24h23m-7 -6 7 6 -7 6" stroke="#174ea6" fill="none" stroke-width="2"/><rect x="555" width="155" height="48" rx="8" fill="#fce8e6" stroke="#d93025"/><text x="632" y="20" text-anchor="middle" class="svgsmall">Adaptar</text><text x="632" y="36" text-anchor="middle" class="svgsmall">el siguiente ciclo</text>
+   <path d="M635 196v14H95v-14" fill="none" stroke="#174ea6" stroke-dasharray="5 4" stroke-width="2"/><text x="365" y="218" text-anchor="middle" class="svgsmall">Ciclos repetidos de aprendizaje</text></g>
+  </svg>
+  <figcaption>La agilidad incorpora retroalimentación y adaptación durante el desarrollo.</figcaption>
+ </figure>
+ <h3>1.2 El Manifiesto Ágil</h3>
+ <p>El Manifiesto para el Desarrollo Ágil de Software fue publicado en 2001 por profesionales que buscaban alternativas para desarrollar software con mayor colaboración, capacidad de respuesta y entrega de valor.</p>
+ <p>Sus cuatro valores expresan preferencias. Esto significa que los elementos de la derecha también tienen valor, pero se da mayor importancia a los de la izquierda.</p>
+ <div class="card">
+  <h4>Los cuatro valores</h4>
+  <div class="two-col">
+   <div class="mini"><h4>Individuos e interacciones</h4><p>Por encima de procesos y herramientas. La comunicación y colaboración entre personas son esenciales.</p></div>
+   <div class="mini"><h4>Software funcionando</h4><p>Por encima de documentación extensiva. La documentación es útil, pero el producto operativo permite comprobar el avance.</p></div>
+   <div class="mini"><h4>Colaboración con el cliente</h4><p>Por encima de negociación contractual. El cliente participa y aporta retroalimentación durante el proceso.</p></div>
+   <div class="mini"><h4>Respuesta ante el cambio</h4><p>Por encima de seguir un plan. El equipo adapta el trabajo cuando aparecen nuevos aprendizajes o necesidades.</p></div>
+  </div>
+ </div>
+ <h3>1.3 Los doce principios ágiles</h3>
+ <ol>
+  <li>Satisfacer al cliente mediante entregas tempranas y continuas de software con valor.</li>
+  <li>Aceptar cambios en los requisitos, incluso en etapas tardías, cuando aporten valor.</li>
+  <li>Entregar software funcional frecuentemente, en ciclos cortos.</li>
+  <li>Promover la colaboración cotidiana entre personas de negocio y desarrolladores.</li>
+  <li>Construir proyectos alrededor de personas motivadas y brindarles apoyo y confianza.</li>
+  <li>Favorecer la comunicación directa como forma eficaz de compartir información.</li>
+  <li>Utilizar el software funcionando como medida principal de progreso.</li>
+  <li>Mantener un ritmo de trabajo sostenible.</li>
+  <li>Prestar atención continua a la excelencia técnica y al buen diseño.</li>
+  <li>Buscar la simplicidad: maximizar el trabajo que no es necesario realizar.</li>
+  <li>Permitir que las mejores soluciones emerjan de equipos autoorganizados.</li>
+  <li>Reflexionar periódicamente sobre cómo ser más efectivos y ajustar el comportamiento.</li>
+ </ol>
+ <h3>1.4 Enfoques ágiles</h3>
+ <div class="three-col">
+  <div class="mini"><h4>Scrum</h4><p>Marco de trabajo para abordar problemas complejos mediante Sprints, eventos, responsabilidades y artefactos.</p></div>
+  <div class="mini"><h4>Kanban</h4><p>Método para visualizar el flujo de trabajo, limitar el trabajo en curso y mejorar el flujo.</p></div>
+  <div class="mini"><h4>XP</h4><p>Enfoque de ingeniería de software que promueve prácticas como programación en pareja, pruebas y refactorización.</p></div>
+ </div>
+ 
+</section>
+
+<section class="unit" id="unidad2">
+ <div class="unit-head"><div class="unit-num">02</div><div><h2>Fundamentos del marco de trabajo Scrum</h2><p class="subtitle">Entender Scrum, su base empírica y sus principios de funcionamiento.</p></div></div>
+ <h3>2.1 ¿Qué es Scrum?</h3>
+ <p>Scrum es un marco de trabajo ligero que ayuda a personas, equipos y organizaciones a generar valor mediante soluciones adaptativas para problemas complejos. Se basa en ciclos de trabajo llamados Sprints y en la inspección frecuente de resultados para decidir qué hacer después.</p>
+ <p>Scrum no prescribe todas las técnicas de análisis, diseño, programación o pruebas. El equipo puede complementarlo con prácticas de ingeniería, herramientas y métodos que se ajusten a su contexto.</p>
+ <h3>2.2 Complejidad y empirismo</h3>
+ <p>En problemas complejos no siempre es posible conocer desde el comienzo la solución completa. Se avanza mediante experimentación, observación y aprendizaje. Scrum utiliza el empirismo: el conocimiento proviene de la experiencia y las decisiones se toman con base en lo observado.</p>
+ <figure class="diagram">
+  <svg viewBox="0 0 720 240" role="img" aria-label="Pilares de Scrum">
+   <rect x="30" y="18" width="660" height="48" rx="9" fill="#174ea6"/><text x="360" y="48" text-anchor="middle" class="svgwhite">EMPIRISMO + PENSAMIENTO LEAN</text>
+   <rect x="55" y="90" width="185" height="92" rx="10" fill="#e8f0fe" stroke="#174ea6" stroke-width="2"/><text x="147" y="120" text-anchor="middle" class="svgtext" font-weight="bold">Transparencia</text><text x="147" y="145" text-anchor="middle" class="svgsmall">Hacer visible el</text><text x="147" y="162" text-anchor="middle" class="svgsmall">trabajo y su estado</text>
+   <rect x="267" y="90" width="185" height="92" rx="10" fill="#fff7db" stroke="#d99b00" stroke-width="2"/><text x="359" y="120" text-anchor="middle" class="svgtext" font-weight="bold">Inspección</text><text x="359" y="145" text-anchor="middle" class="svgsmall">Revisar avances</text><text x="359" y="162" text-anchor="middle" class="svgsmall">y resultados</text>
+   <rect x="479" y="90" width="185" height="92" rx="10" fill="#e6f4ea" stroke="#188038" stroke-width="2"/><text x="571" y="120" text-anchor="middle" class="svgtext" font-weight="bold">Adaptación</text><text x="571" y="145" text-anchor="middle" class="svgsmall">Ajustar el trabajo</text><text x="571" y="162" text-anchor="middle" class="svgsmall">cuando sea necesario</text>
+   <path d="M147 184v20h424v-20" stroke="#174ea6" fill="none" stroke-width="2"/><text x="360" y="229" text-anchor="middle" class="svgsmall">Permiten aprender y decidir con información real</text>
+  </svg>
+  <figcaption>Los tres pilares sostienen el control empírico de procesos en Scrum.</figcaption>
+ </figure>
+ <h3>2.3 Los tres pilares de Scrum</h3>
+ <div class="two-col">
+  <div class="mini"><h4>Transparencia</h4><p>Los aspectos significativos del proceso deben ser visibles y comprensibles para quienes realizan el trabajo y quienes reciben sus resultados. Ejemplo: criterios claros de terminado.</p></div>
+  <div class="mini"><h4>Inspección</h4><p>El equipo y los interesados revisan con frecuencia los artefactos y el progreso para detectar desviaciones. Ejemplo: inspeccionar el incremento en la Sprint Review.</p></div>
+  <div class="mini"><h4>Adaptación</h4><p>Cuando se detecta una desviación o una oportunidad, se ajusta el proceso o el producto. Ejemplo: reorganizar el Product Backlog ante nueva información.</p></div>
+  <div class="mini"><h4>Pensamiento Lean</h4><p>Complementa el empirismo al enfocarse en reducir desperdicios y concentrarse en lo esencial para generar valor.</p></div>
+ </div>
+ <h3>2.4 Los cinco valores de Scrum</h3>
+ <p>Los valores orientan el comportamiento del Scrum Team y fortalecen la confianza necesaria para trabajar de manera efectiva.</p>
+ <div class="table-wrap"><table><thead><tr><th>Valor</th><th>Significado</th><th>Ejemplo observable</th></tr></thead><tbody>
+ <tr><td>Compromiso</td><td>El equipo se compromete a alcanzar sus objetivos y apoyarse mutuamente.</td><td>Trabajar colaborativamente para lograr el Sprint Goal.</td></tr>
+ <tr><td>Foco</td><td>Concentrarse en el trabajo del Sprint y en los objetivos del equipo.</td><td>Evitar incorporar tareas ajenas al objetivo sin evaluar su impacto.</td></tr>
+ <tr><td>Apertura</td><td>Ser transparente sobre el trabajo, los desafíos y los aprendizajes.</td><td>Comunicar oportunamente un bloqueo técnico.</td></tr>
+ <tr><td>Respeto</td><td>Reconocer las capacidades y la autonomía de las personas.</td><td>Escuchar las propuestas de los demás integrantes.</td></tr>
+ <tr><td>Coraje</td><td>Hacer lo correcto y enfrentar problemas difíciles.</td><td>Informar que una solución no cumple los criterios de calidad.</td></tr>
+ </tbody></table></div>
+ <h3>2.5 Ciclo general de trabajo</h3>
+ <figure class="diagram">
+  <svg viewBox="0 0 720 190" role="img" aria-label="Ciclo Scrum">
+   <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#174ea6"/></marker></defs>
+   <g><rect x="12" y="45" width="125" height="64" rx="9" fill="#e8f0fe" stroke="#174ea6"/><text x="74" y="72" text-anchor="middle" class="svgtext" font-weight="bold">Product</text><text x="74" y="91" text-anchor="middle" class="svgtext">Backlog</text>
+   <path d="M138 77h30" stroke="#174ea6" stroke-width="2" marker-end="url(#arr2)"/>
+   <rect x="175" y="45" width="125" height="64" rx="9" fill="#fff7db" stroke="#d99b00"/><text x="237" y="72" text-anchor="middle" class="svgtext" font-weight="bold">Sprint</text><text x="237" y="91" text-anchor="middle" class="svgtext">Planning</text>
+   <path d="M301 77h30" stroke="#174ea6" stroke-width="2" marker-end="url(#arr2)"/>
+   <rect x="338" y="45" width="125" height="64" rx="9" fill="#e6f4ea" stroke="#188038"/><text x="400" y="72" text-anchor="middle" class="svgtext" font-weight="bold">Sprint</text><text x="400" y="91" text-anchor="middle" class="svgtext">trabajo</text>
+   <path d="M464 77h30" stroke="#174ea6" stroke-width="2" marker-end="url(#arr2)"/>
+   <rect x="501" y="45" width="95" height="64" rx="9" fill="#fce8e6" stroke="#d93025"/><text x="548" y="72" text-anchor="middle" class="svgtext" font-weight="bold">Review</text><text x="548" y="91" text-anchor="middle" class="svgtext">y Retros.</text>
+   <path d="M597 77h30v70H75v-36" fill="none" stroke="#174ea6" stroke-width="2" marker-end="url(#arr2)"/>
+   <text x="360" y="174" text-anchor="middle" class="svgsmall">Aprender, adaptar y comenzar el siguiente Sprint</text></g>
+  </svg>
+  <figcaption>Vista simplificada: el trabajo se organiza en Sprints y genera incrementos.</figcaption>
+ </figure>
+ <div class="callout"><strong>Importante:</strong> Scrum no garantiza por sí solo el éxito de un proyecto. Requiere colaboración, transparencia, competencias técnicas, decisiones oportunas y compromiso con la calidad.</div>
+ 
+</section>
+
+<section class="unit" id="unidad3">
+ <div class="unit-head"><div class="unit-num">03</div><div><h2>Roles y responsabilidades en Scrum</h2><p class="subtitle">Conocer el Scrum Team y las tres responsabilidades que lo conforman.</p></div></div>
+ <h3>3.1 El Scrum Team</h3>
+ <p>El Scrum Team es la unidad fundamental de Scrum. Está conformado por un Product Owner, un Scrum Master y Developers. No existen subequipos ni jerarquías internas dentro del equipo. Es multifuncional, autogestionado y enfocado en un objetivo de producto.</p>
+ <figure class="diagram">
+  <svg viewBox="0 0 720 270" role="img" aria-label="Estructura del Scrum Team">
+   <rect x="100" y="15" width="520" height="235" rx="18" fill="#f8faff" stroke="#174ea6" stroke-width="2" stroke-dasharray="7 5"/>
+   <text x="360" y="43" text-anchor="middle" class="svgtext" font-weight="bold">SCRUM TEAM</text>
+   <rect x="130" y="72" width="140" height="105" rx="12" fill="#e8f0fe" stroke="#174ea6"/><text x="200" y="105" text-anchor="middle" class="svgtext" font-weight="bold">Product Owner</text><text x="200" y="130" text-anchor="middle" class="svgsmall">Maximiza el valor</text><text x="200" y="147" text-anchor="middle" class="svgsmall">del producto</text>
+   <rect x="290" y="72" width="140" height="105" rx="12" fill="#fff7db" stroke="#d99b00"/><text x="360" y="105" text-anchor="middle" class="svgtext" font-weight="bold">Scrum Master</text><text x="360" y="130" text-anchor="middle" class="svgsmall">Establece Scrum</text><text x="360" y="147" text-anchor="middle" class="svgsmall">y facilita su uso</text>
+   <rect x="450" y="72" width="140" height="105" rx="12" fill="#e6f4ea" stroke="#188038"/><text x="520" y="105" text-anchor="middle" class="svgtext" font-weight="bold">Developers</text><text x="520" y="130" text-anchor="middle" class="svgsmall">Construyen el</text><text x="520" y="147" text-anchor="middle" class="svgsmall">Incremento</text>
+   <path d="M200 185v25h320v-25" stroke="#174ea6" fill="none" stroke-width="2"/><text x="360" y="232" text-anchor="middle" class="svgsmall">Responsabilidad compartida por el objetivo del producto</text>
+  </svg>
+  <figcaption>Los tres roles —denominados responsabilidades en la Guía Scrum— conforman un solo equipo.</figcaption>
+ </figure>
+ <h3>3.2 Product Owner</h3>
+ <p>Es responsable de maximizar el valor del producto resultante del trabajo del Scrum Team. También es responsable de la gestión efectiva del Product Backlog.</p>
+ <h4>Responsabilidades principales</h4>
+ <ul>
+  <li>Desarrollar y comunicar el Product Goal.</li>
+  <li>Crear y comunicar claramente los elementos del Product Backlog.</li>
+  <li>Ordenar los elementos del Product Backlog para maximizar el valor.</li>
+  <li>Asegurar que el Product Backlog sea transparente, visible y comprendido.</li>
+  <li>Representar las necesidades del producto y facilitar la conversación con los interesados.</li>
+ </ul>
+ <div class="note"><strong>Ejemplo:</strong> en una aplicación de reservas, el Product Owner puede ordenar primero el registro de usuarios y la consulta de disponibilidad, antes de solicitar reportes avanzados.</div>
+ <h3>3.3 Scrum Master</h3>
+ <p>Es responsable de establecer Scrum tal como se define en la Guía Scrum y de mejorar la efectividad del Scrum Team. Es un líder que sirve al equipo y a la organización.</p>
+ <h4>Responsabilidades principales</h4>
+ <ul>
+  <li>Guiar a los integrantes en la comprensión de la teoría y práctica de Scrum.</li>
+  <li>Ayudar a que los eventos Scrum se realicen y sean productivos.</li>
+  <li>Apoyar al equipo para que gestione sus propios impedimentos.</li>
+  <li>Facilitar la colaboración entre el Scrum Team y los interesados.</li>
+  <li>Ayudar a la organización a adoptar Scrum y eliminar barreras organizacionales.</li>
+ </ul>
+ <div class="note"><strong>Ejemplo:</strong> si el equipo no puede probar una funcionalidad porque no dispone de un ambiente de pruebas, el Scrum Master ayuda a que el impedimento sea visible y se gestione.</div>
+ <h3>3.4 Developers</h3>
+ <p>Son las personas del Scrum Team comprometidas con la creación de cualquier aspecto de un Incremento utilizable en cada Sprint. El término no se limita a programadores: incluye las competencias necesarias para construir el producto.</p>
+ <h4>Responsabilidades principales</h4>
+ <ul>
+  <li>Crear el plan del Sprint, es decir, el Sprint Backlog.</li>
+  <li>Incorporar calidad mediante el cumplimiento de la Definition of Done.</li>
+  <li>Adaptar diariamente el plan hacia el Sprint Goal.</li>
+  <li>Responsabilizarse profesionalmente y colaborar entre sí.</li>
+  <li>Construir un Incremento útil y verificable en cada Sprint.</li>
+ </ul>
+ <h3>3.5 Comparación de responsabilidades</h3>
+ <div class="table-wrap"><table><thead><tr><th>Responsabilidad</th><th>Pregunta orientadora</th><th>Enfoque principal</th></tr></thead><tbody>
+ <tr><td>Product Owner</td><td>¿Qué producto genera mayor valor y por qué?</td><td>Producto, valor y Product Backlog.</td></tr>
+ <tr><td>Scrum Master</td><td>¿Cómo puede el equipo usar Scrum de forma efectiva?</td><td>Marco de trabajo, efectividad y mejora.</td></tr>
+ <tr><td>Developers</td><td>¿Cómo construir un Incremento terminado?</td><td>Plan del Sprint, calidad y construcción.</td></tr>
+ </tbody></table></div>
+ <div class="warning"><strong>Evitar confusiones:</strong> el Scrum Master no es el jefe del equipo ni asigna todas las tareas. El Product Owner no es quien dirige técnicamente a los Developers. Los Developers se autogestionan para organizar el trabajo.</div>
+ 
+</section>
+
+<section class="unit" id="unidad4">
+ <div class="unit-head"><div class="unit-num">04</div><div><h2>Eventos y momentos de Scrum</h2><p class="subtitle">Organizar el trabajo, inspeccionar resultados y adaptar el proceso.</p></div></div>
+ <h3>4.1 El Sprint: contenedor de los demás eventos</h3>
+ <p>El Sprint es un evento de duración fija de un mes o menos. Es el contenedor de todos los demás eventos. Durante el Sprint se transforma una idea en valor mediante un Incremento útil y potencialmente utilizable.</p>
+ <p>Un nuevo Sprint comienza inmediatamente después de la conclusión del anterior. Durante el Sprint no se realizan cambios que pongan en peligro el Sprint Goal, la calidad no disminuye, el Product Backlog se refina cuando es necesario y el alcance puede aclararse y renegociarse con el Product Owner a medida que se aprende.</p>
+ <figure class="diagram">
+  <svg viewBox="0 0 720 300" role="img" aria-label="Eventos dentro de un Sprint">
+   <rect x="22" y="22" width="676" height="248" rx="18" fill="#f8faff" stroke="#174ea6" stroke-width="2"/>
+   <text x="360" y="50" text-anchor="middle" class="svgtext" font-weight="bold">SPRINT (un mes o menos)</text>
+   <rect x="48" y="75" width="145" height="66" rx="9" fill="#e8f0fe" stroke="#174ea6"/><text x="120" y="103" text-anchor="middle" class="svgtext" font-weight="bold">Sprint</text><text x="120" y="122" text-anchor="middle" class="svgtext">Planning</text>
+   <path d="M194 108h28" stroke="#174ea6" stroke-width="2"/><path d="M215 101l8 7 -8 7" fill="none" stroke="#174ea6" stroke-width="2"/>
+   <rect x="230" y="75" width="180" height="66" rx="9" fill="#e6f4ea" stroke="#188038"/><text x="320" y="103" text-anchor="middle" class="svgtext" font-weight="bold">Trabajo del Sprint</text><text x="320" y="122" text-anchor="middle" class="svgsmall">Daily Scrum cada día</text>
+   <path d="M411 108h27" stroke="#174ea6" stroke-width="2"/><path d="M431 101l8 7 -8 7" fill="none" stroke="#174ea6" stroke-width="2"/>
+   <rect x="445" y="75" width="105" height="66" rx="9" fill="#fff7db" stroke="#d99b00"/><text x="497" y="103" text-anchor="middle" class="svgtext" font-weight="bold">Sprint</text><text x="497" y="122" text-anchor="middle" class="svgtext">Review</text>
+   <path d="M551 108h18" stroke="#174ea6" stroke-width="2"/><path d="M562 101l8 7 -8 7" fill="none" stroke="#174ea6" stroke-width="2"/>
+   <rect x="575" y="75" width="100" height="66" rx="9" fill="#fce8e6" stroke="#d93025"/><text x="625" y="103" text-anchor="middle" class="svgtext" font-weight="bold">Sprint</text><text x="625" y="122" text-anchor="middle" class="svgtext">Retro.</text>
+   <path d="M320 145v48H120v-49" fill="none" stroke="#188038" stroke-dasharray="5 4" stroke-width="2"/><text x="220" y="214" text-anchor="middle" class="svgsmall">Inspección y adaptación continua</text>
+   <text x="360" y="249" text-anchor="middle" class="svgsmall">El Sprint Goal da coherencia al trabajo</text>
+  </svg>
+  <figcaption>Los eventos tienen propósitos específicos y ayudan a mantener un ritmo de inspección y adaptación.</figcaption>
+ </figure>
+ <h3>4.2 Sprint Planning</h3>
+ <p>La planificación inicia el Sprint y establece el trabajo que se realizará. El Scrum Team aborda tres temas:</p>
+ <div class="three-col">
+  <div class="mini"><h4>¿Por qué?</h4><p>El Product Owner propone cómo el producto puede aumentar su valor y utilidad en el Sprint. Se define el Sprint Goal.</p></div>
+  <div class="mini"><h4>¿Qué?</h4><p>Los Developers seleccionan elementos del Product Backlog que consideran posibles de completar en el Sprint.</p></div>
+  <div class="mini"><h4>¿Cómo?</h4><p>Los Developers planifican el trabajo necesario para crear un Incremento que cumpla la Definition of Done.</p></div>
+ </div>
+ <p><strong>Resultado:</strong> Sprint Goal, elementos seleccionados del Product Backlog y plan para entregar el Incremento: el Sprint Backlog.</p>
+ <h3>4.3 Daily Scrum</h3>
+ <p>Es un evento de 15 minutos para los Developers. Su propósito es inspeccionar el progreso hacia el Sprint Goal y adaptar el Sprint Backlog según sea necesario. Se realiza cada día hábil del Sprint, idealmente a la misma hora y lugar.</p>
+ <div class="callout">La Daily Scrum no es una reunión de reporte al jefe o al Scrum Master. Los Developers deciden cómo organizarla y qué técnica utilizar para avanzar hacia el objetivo.</div>
+ <p>Preguntas que pueden ayudar al equipo:</p>
+ <ul><li>¿Cómo avanzamos hacia el Sprint Goal?</li><li>¿Qué necesitamos ajustar en el plan de hoy?</li><li>¿Hay algún impedimento que debamos hacer visible?</li></ul>
+ <h3>4.4 Sprint Review</h3>
+ <p>Se realiza para inspeccionar el resultado del Sprint y determinar futuras adaptaciones. El Scrum Team presenta los resultados a los interesados clave, revisa el progreso hacia el Product Goal y conversa sobre cambios en el entorno, oportunidades y próximos pasos.</p>
+ <p>No debe reducirse a una demostración formal ni a una aprobación unilateral del cliente: es una sesión de trabajo colaborativa sobre el producto.</p>
+ <h3>4.5 Sprint Retrospective</h3>
+ <p>Es la oportunidad para que el Scrum Team inspeccione cómo fue el Sprint en cuanto a personas, interacciones, procesos, herramientas y Definition of Done. Identifica cambios que podrían aumentar la calidad y la efectividad.</p>
+ <p>Una retrospectiva útil termina con acciones de mejora concretas, no solo con una lista de problemas.</p>
+ <h3>4.6 Duración máxima de los eventos</h3>
+ <div class="table-wrap"><table><thead><tr><th>Evento</th><th>Duración máxima orientativa</th><th>Propósito</th></tr></thead><tbody>
+ <tr><td>Sprint</td><td>Un mes o menos</td><td>Contenedor de los eventos y del trabajo.</td></tr>
+ <tr><td>Sprint Planning</td><td>8 horas para un Sprint de un mes; normalmente menos para Sprints más cortos.</td><td>Definir el objetivo y el plan del Sprint.</td></tr>
+ <tr><td>Daily Scrum</td><td>15 minutos</td><td>Inspeccionar progreso y adaptar el plan diario.</td></tr>
+ <tr><td>Sprint Review</td><td>4 horas para un Sprint de un mes; normalmente menos para Sprints más cortos.</td><td>Inspeccionar el resultado y adaptar el producto.</td></tr>
+ <tr><td>Sprint Retrospective</td><td>3 horas para un Sprint de un mes; normalmente menos para Sprints más cortos.</td><td>Planificar mejoras de calidad y efectividad.</td></tr>
+ </tbody></table></div>
+ <p class="subtitle">Los tiempos son límites máximos de la Guía Scrum, no duraciones obligatorias para todos los Sprints.</p>
+ 
+</section>
+
+<section class="unit" id="unidad5">
+ <div class="unit-head"><div class="unit-num">05</div><div><h2>Artefactos y compromisos de Scrum</h2><p class="subtitle">Hacer visible el trabajo y mantener alineados producto, objetivo y calidad.</p></div></div>
+ <h3>5.1 ¿Qué son los artefactos?</h3>
+ <p>Los artefactos de Scrum representan trabajo o valor. Están diseñados para maximizar la transparencia de la información clave, de modo que todos tengan una base común para inspeccionar y adaptar.</p>
+ <figure class="diagram">
+  <svg viewBox="0 0 720 240" role="img" aria-label="Artefactos y compromisos Scrum">
+   <rect x="20" y="28" width="205" height="150" rx="12" fill="#e8f0fe" stroke="#174ea6" stroke-width="2"/><text x="122" y="58" text-anchor="middle" class="svgtext" font-weight="bold">Product Backlog</text><text x="122" y="84" text-anchor="middle" class="svgsmall">Lista ordenada del</text><text x="122" y="101" text-anchor="middle" class="svgsmall">trabajo del producto</text><rect x="55" y="122" width="135" height="34" rx="7" fill="#174ea6"/><text x="122" y="144" text-anchor="middle" class="svgwhite">Product Goal</text>
+   <rect x="257" y="28" width="205" height="150" rx="12" fill="#fff7db" stroke="#d99b00" stroke-width="2"/><text x="359" y="58" text-anchor="middle" class="svgtext" font-weight="bold">Sprint Backlog</text><text x="359" y="84" text-anchor="middle" class="svgsmall">Objetivo, elementos</text><text x="359" y="101" text-anchor="middle" class="svgsmall">y plan de trabajo</text><rect x="292" y="122" width="135" height="34" rx="7" fill="#b78100"/><text x="359" y="144" text-anchor="middle" class="svgwhite">Sprint Goal</text>
+   <rect x="494" y="28" width="205" height="150" rx="12" fill="#e6f4ea" stroke="#188038" stroke-width="2"/><text x="596" y="58" text-anchor="middle" class="svgtext" font-weight="bold">Incremento</text><text x="596" y="84" text-anchor="middle" class="svgsmall">Resultado integrado</text><text x="596" y="101" text-anchor="middle" class="svgsmall">que aporta valor</text><rect x="529" y="122" width="135" height="34" rx="7" fill="#188038"/><text x="596" y="144" text-anchor="middle" class="svgwhite">Definition of Done</text>
+   <text x="360" y="215" text-anchor="middle" class="svgsmall">Cada artefacto tiene un compromiso que mejora el enfoque y la transparencia</text>
+  </svg>
+  <figcaption>Relación entre los tres artefactos y sus respectivos compromisos.</figcaption>
+ </figure>
+ <h3>5.2 Product Backlog y Product Goal</h3>
+ <p>El Product Backlog es una lista emergente y ordenada de lo que se necesita para mejorar el producto. Es la única fuente de trabajo que realiza el Scrum Team. Se refina continuamente: los elementos pueden detallarse, dividirse o aclararse.</p>
+ <p>El Product Goal describe un estado futuro del producto que sirve como objetivo de largo plazo para el Scrum Team. El equipo debe cumplir —o abandonar— un Product Goal antes de asumir el siguiente.</p>
+ <div class="note"><strong>Ejemplo de Product Goal:</strong> “Permitir que los estudiantes consulten la oferta académica y realicen su inscripción en línea”.</div>
+ <h3>5.3 Sprint Backlog y Sprint Goal</h3>
+ <p>El Sprint Backlog está compuesto por el Sprint Goal (por qué), los elementos del Product Backlog seleccionados para el Sprint (qué) y un plan de acción para entregar el Incremento (cómo). Es un plan realizado por y para los Developers, que se actualiza a medida que se aprende.</p>
+ <div class="note"><strong>Ejemplo de Sprint Goal:</strong> “Al finalizar el Sprint, un usuario podrá crear una cuenta y acceder a la plataforma”.</div>
+ <h3>5.4 Incremento y Definition of Done</h3>
+ <p>Un Incremento es un paso concreto hacia el Product Goal. Debe ser utilizable y cumplir la Definition of Done. Puede haber varios incrementos dentro de un Sprint y su valor se suma a los incrementos anteriores. El trabajo no se considera parte de un Incremento si no cumple la Definition of Done.</p>
+ <p>La Definition of Done es una descripción formal del estado del Incremento cuando cumple las medidas de calidad requeridas para el producto.</p>
+ <h4>Ejemplo de Definition of Done para una historia de usuario</h4>
+ <div class="checklist card">
+  <label><input type="checkbox"> El código cumple los estándares definidos por el equipo.</label>
+  <label><input type="checkbox"> Las pruebas unitarias relevantes se ejecutaron satisfactoriamente.</label>
+  <label><input type="checkbox"> Se realizaron las pruebas de integración necesarias.</label>
+  <label><input type="checkbox"> La funcionalidad cumple los criterios de aceptación.</label>
+  <label><input type="checkbox"> La documentación técnica necesaria está actualizada.</label>
+  <label><input type="checkbox"> El cambio está integrado en el producto y puede verificarse.</label>
+ </div>
+ <div class="warning"><strong>No confundir:</strong> los criterios de aceptación describen condiciones específicas que debe cumplir un elemento o funcionalidad. La Definition of Done establece el estándar de calidad común para el Incremento.</div>
+ 
+</section>
+
+<section class="unit" id="unidad6">
+ <div class="unit-head"><div class="unit-num">06</div><div><h2>Gestión de requisitos y planificación ágil</h2><p class="subtitle">Convertir necesidades de usuarios en trabajo comprensible y priorizado.</p></div></div>
+ <h3>6.1 De la necesidad a la historia de usuario</h3>
+ <p>En un proyecto ágil, los requisitos evolucionan a medida que se conoce mejor el problema. Las historias de usuario son una forma frecuente de expresar necesidades desde la perspectiva de quien utilizará el producto. No son el único formato posible ni reemplazan la conversación y el entendimiento compartido.</p>
+ <div class="card">
+  <h4>Estructura habitual</h4>
+  <p>Como <strong>[tipo de usuario]</strong>, quiero <strong>[necesidad o funcionalidad]</strong>, para <strong>[beneficio o valor esperado]</strong>.</p>
+  <div class="note"><strong>Ejemplo:</strong> Como estudiante, quiero consultar mis cursos inscritos, para verificar mi carga académica del semestre.</div>
+ </div>
+ <h3>6.2 Criterios de aceptación</h3>
+ <p>Describen condiciones verificables que permiten determinar si una historia satisface la necesidad planteada. Deben ser claros, comprobables y acordados con quienes conocen el producto.</p>
+ <h4>Ejemplo de criterios de aceptación</h4>
+ <ol><li>El estudiante puede ingresar con sus credenciales válidas.</li><li>El sistema muestra los cursos asociados al periodo activo.</li><li>Si no tiene cursos inscritos, se presenta un mensaje informativo.</li><li>La información no debe ser visible para otro usuario.</li></ol>
+ <h3>6.3 Épicas, funcionalidades e historias</h3>
+ <p>Una necesidad grande puede descomponerse para facilitar su comprensión y entrega. Una épica representa un conjunto amplio de capacidades; las funcionalidades describen partes del producto y las historias expresan necesidades más acotadas. Esta jerarquía es una práctica común, no una estructura obligatoria de Scrum.</p>
+ <figure class="diagram">
+  <svg viewBox="0 0 720 220" role="img" aria-label="Descomposición de una necesidad en historias">
+   <rect x="240" y="12" width="240" height="44" rx="9" fill="#174ea6"/><text x="360" y="39" text-anchor="middle" class="svgwhite">Épica: Gestión académica</text>
+   <path d="M360 57v22M120 79h480M120 79v17M360 79v17M600 79v17" stroke="#174ea6" stroke-width="2" fill="none"/>
+   <rect x="25" y="98" width="190" height="42" rx="8" fill="#e8f0fe" stroke="#174ea6"/><text x="120" y="124" text-anchor="middle" class="svgtext">Inscripción a cursos</text>
+   <rect x="265" y="98" width="190" height="42" rx="8" fill="#fff7db" stroke="#d99b00"/><text x="360" y="124" text-anchor="middle" class="svgtext">Consulta de horarios</text>
+   <rect x="505" y="98" width="190" height="42" rx="8" fill="#e6f4ea" stroke="#188038"/><text x="600" y="124" text-anchor="middle" class="svgtext">Historial académico</text>
+   <path d="M120 141v18m-70 0h140m-140 0v12m70-12v12m70-12v12M360 141v18m-70 0h140m-140 0v12m70-12v12m70-12v12M600 141v18m-70 0h140m-140 0v12m70-12v12m70-12v12" stroke="#7a869a" stroke-width="1.5" fill="none"/>
+   <g class="svgsmall" text-anchor="middle"><text x="50" y="205">Historia A</text><text x="120" y="205">Historia B</text><text x="190" y="205">Historia C</text><text x="290" y="205">Historia D</text><text x="360" y="205">Historia E</text><text x="430" y="205">Historia F</text><text x="530" y="205">Historia G</text><text x="600" y="205">Historia H</text><text x="670" y="205">Historia I</text></g>
+  </svg>
+  <figcaption>Ejemplo de descomposición; el equipo puede utilizar otros niveles de detalle.</figcaption>
+ </figure>
+ <h3>6.4 Refinamiento del Product Backlog</h3>
+ <p>El refinamiento consiste en dividir y definir con mayor detalle los elementos, agregar descripciones, ordenar y estimar. Es una actividad continua, no un evento formal de Scrum. Se busca que los elementos estén suficientemente claros para ser considerados en una planificación.</p>
+ <h3>6.5 Estimación ágil</h3>
+ <p>La estimación ayuda a comprender el tamaño relativo, la complejidad, el esfuerzo y la incertidumbre. Los Story Points son una unidad relativa que algunos equipos utilizan; no equivalen directamente a horas ni deben emplearse para comparar la productividad de personas.</p>
+ <div class="two-col">
+  <div class="mini"><h4>Planning Poker</h4><p>Los integrantes estiman de manera independiente y revelan sus valores al mismo tiempo. Las diferencias se conversan hasta construir una comprensión compartida.</p></div>
+  <div class="mini"><h4>Serie de Fibonacci</h4><p>Secuencia frecuente de cartas (1, 2, 3, 5, 8, 13, 21...) que refleja mayor incertidumbre en elementos grandes.</p></div>
+  <div class="mini"><h4>Tallas relativas</h4><p>Clasificar elementos como XS, S, M, L o XL. Es útil para una primera aproximación de tamaño.</p></div>
+  <div class="mini"><h4>Capacidad</h4><p>Considerar disponibilidad real, vacaciones, soporte y otras actividades al planificar el Sprint.</p></div>
+ </div>
+ <h3>6.6 Priorización: MoSCoW</h3>
+ <div class="table-wrap"><table><thead><tr><th>Categoría</th><th>Descripción</th><th>Ejemplo en una tienda virtual</th></tr></thead><tbody>
+ <tr><td>Must have</td><td>Imprescindible para el objetivo acordado.</td><td>Consultar productos disponibles.</td></tr>
+ <tr><td>Should have</td><td>Importante, pero existe una alternativa temporal.</td><td>Filtrar por categoría.</td></tr>
+ <tr><td>Could have</td><td>Deseable si hay capacidad.</td><td>Mostrar productos recomendados.</td></tr>
+ <tr><td>Won't have now</td><td>No se abordará en el alcance actual.</td><td>Integrar un programa de puntos en esta versión.</td></tr>
+ </tbody></table></div>
+ 
+</section>
+
+<section class="unit" id="unidad7">
+ <div class="unit-head"><div class="unit-num">07</div><div><h2>Seguimiento, métricas y herramientas para Scrum</h2><p class="subtitle">Visualizar el trabajo, entender el progreso y tomar decisiones informadas.</p></div></div>
+ <h3>7.1 Visualización del trabajo</h3>
+ <p>Un tablero permite observar el estado de los elementos de trabajo. Puede organizarse en columnas como “Por hacer”, “En progreso” y “Terminado”. Las columnas deben representar el flujo real del equipo y sus políticas deben ser claras.</p>
+ <figure class="diagram">
+  <svg viewBox="0 0 720 250" role="img" aria-label="Tablero de tareas">
+   <g transform="translate(15 15)">
+   <rect width="215" height="215" rx="10" fill="#eef2f8" stroke="#c6cfdd"/><rect width="215" height="38" rx="10" fill="#174ea6"/><text x="107" y="25" text-anchor="middle" class="svgwhite">Por hacer</text>
+   <rect x="12" y="52" width="191" height="45" rx="7" fill="#fff" stroke="#b9c7dc"/><text x="25" y="71" class="svgtext">HU-04 · Crear cuenta</text><text x="25" y="87" class="svgsmall">Prioridad alta</text>
+   <rect x="12" y="108" width="191" height="45" rx="7" fill="#fff" stroke="#b9c7dc"/><text x="25" y="127" class="svgtext">HU-05 · Recuperar clave</text><text x="25" y="143" class="svgsmall">Prioridad media</text>
+   <rect x="12" y="164" width="191" height="38" rx="7" fill="#fff" stroke="#b9c7dc"/><text x="25" y="188" class="svgtext">HU-06 · Perfil</text>
+   </g>
+   <g transform="translate(252 15)">
+   <rect width="215" height="215" rx="10" fill="#eef2f8" stroke="#c6cfdd"/><rect width="215" height="38" rx="10" fill="#d99b00"/><text x="107" y="25" text-anchor="middle" class="svgwhite">En progreso</text>
+   <rect x="12" y="52" width="191" height="45" rx="7" fill="#fff" stroke="#b9c7dc"/><text x="25" y="71" class="svgtext">HU-02 · Iniciar sesión</text><text x="25" y="87" class="svgsmall">Pruebas pendientes</text>
+   <rect x="12" y="108" width="191" height="45" rx="7" fill="#fff" stroke="#b9c7dc"/><text x="25" y="127" class="svgtext">HU-03 · Validar correo</text><text x="25" y="143" class="svgsmall">En desarrollo</text>
+   </g>
+   <g transform="translate(489 15)">
+   <rect width="215" height="215" rx="10" fill="#eef2f8" stroke="#c6cfdd"/><rect width="215" height="38" rx="10" fill="#188038"/><text x="107" y="25" text-anchor="middle" class="svgwhite">Terminado</text>
+   <rect x="12" y="52" width="191" height="45" rx="7" fill="#fff" stroke="#b9c7dc"/><text x="25" y="71" class="svgtext">HU-01 · Página inicial</text><text x="25" y="87" class="svgsmall">Cumple Definition of Done</text>
+   </g>
+  </svg>
+  <figcaption>Ejemplo didáctico de tablero; las columnas y reglas se adaptan al flujo de cada equipo.</figcaption>
+ </figure>
+ <h3>7.2 Métricas y gráficos</h3>
+ <div class="two-col">
+  <div class="mini"><h4>Velocity (velocidad)</h4><p>Cantidad de trabajo que un equipo completa en un Sprint, cuando utiliza estimaciones como Story Points. Sirve como referencia interna para pronosticar, no para calificar personas.</p></div>
+  <div class="mini"><h4>Burndown</h4><p>Representa el trabajo pendiente a lo largo del tiempo. Puede ayudar a conversar sobre el ritmo del Sprint, pero no explica por sí solo las causas.</p></div>
+  <div class="mini"><h4>Burnup</h4><p>Representa el trabajo completado y puede mostrar cambios en el alcance. Facilita distinguir avance de modificaciones en el total de trabajo.</p></div>
+  <div class="mini"><h4>Cumplimiento del Sprint Goal</h4><p>Permite inspeccionar si se alcanzó el objetivo del Sprint. La conversación debe centrarse en el valor y el aprendizaje, no en buscar culpables.</p></div>
+ </div>
+ <figure class="diagram">
+  <svg viewBox="0 0 720 250" role="img" aria-label="Gráfico Burndown ilustrativo">
+   <line x1="75" y1="25" x2="75" y2="205" stroke="#5f6368" stroke-width="2"/><line x1="75" y1="205" x2="670" y2="205" stroke="#5f6368" stroke-width="2"/>
+   <g stroke="#e0e4eb" stroke-width="1"><line x1="75" y1="60" x2="670" y2="60"/><line x1="75" y1="105" x2="670" y2="105"/><line x1="75" y1="150" x2="670" y2="150"/></g>
+   <g class="svgsmall"><text x="60" y="30" text-anchor="end">40</text><text x="60" y="65" text-anchor="end">30</text><text x="60" y="110" text-anchor="end">20</text><text x="60" y="155" text-anchor="end">10</text><text x="60" y="209" text-anchor="end">0</text><text x="75" y="226">Día 1</text><text x="260" y="226">Día 3</text><text x="455" y="226">Día 5</text><text x="635" y="226">Día 7</text></g>
+   <polyline points="80,30 660,205" fill="none" stroke="#d99b00" stroke-width="3" stroke-dasharray="7 5"/>
+   <polyline points="80,30 170,50 260,75 350,92 440,132 530,155 660,195" fill="none" stroke="#174ea6" stroke-width="4"/>
+   <g fill="#174ea6"><circle cx="80" cy="30" r="4"/><circle cx="170" cy="50" r="4"/><circle cx="260" cy="75" r="4"/><circle cx="350" cy="92" r="4"/><circle cx="440" cy="132" r="4"/><circle cx="530" cy="155" r="4"/><circle cx="660" cy="195" r="4"/></g>
+   <text x="380" y="18" text-anchor="middle" class="svgtext" font-weight="bold">Trabajo pendiente durante el Sprint</text>
+   <text x="490" y="78" class="svgsmall" fill="#174ea6">Línea real</text><text x="490" y="95" class="svgsmall">Línea ideal (referencia)</text>
+  </svg>
+  <figcaption>Datos ficticios para explicar el concepto. Un Burndown no sustituye la conversación del equipo.</figcaption>
+ </figure>
+ <h3>7.3 Gestión de impedimentos y calidad</h3>
+ <p>Un impedimento es una situación que dificulta el avance del equipo. Puede ser técnico, organizacional o relacionado con dependencias externas. Debe hacerse visible y gestionarse oportunamente. La calidad se incorpora al trabajo mediante prácticas de ingeniería y la Definition of Done.</p>
+ <h3>7.4 Herramientas digitales</h3>
+ <div class="three-col">
+  <div class="mini"><h4>Jira</h4><p>Gestión de proyectos, backlog, tableros y Sprints.</p></div>
+  <div class="mini"><h4>Trello</h4><p>Tableros visuales y seguimiento de tareas.</p></div>
+  <div class="mini"><h4>Azure DevOps</h4><p>Gestión de trabajo, repositorios y pipelines.</p></div>
+  <div class="mini"><h4>GitHub Projects</h4><p>Organización del trabajo vinculada a repositorios y desarrollo.</p></div>
+  <div class="mini"><h4>Git</h4><p>Control de versiones y colaboración sobre el código.</p></div>
+  <div class="mini"><h4>Integración continua</h4><p>Automatización de compilación y pruebas para obtener retroalimentación frecuente.</p></div>
+ </div>
+
+</section>
+
+
+<section class="unit" id="glosario">
+ <div class="unit-head"><div class="unit-num">✦</div><div><h2>Glosario y repaso general</h2><p class="subtitle">Términos esenciales para comunicar y aplicar Scrum.</p></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Término</th><th>Definición breve</th></tr></thead><tbody>
+ <tr><td>Agilidad</td><td>Capacidad de responder al cambio y entregar valor mediante colaboración y aprendizaje.</td></tr>
+ <tr><td>Scrum Team</td><td>Equipo formado por Product Owner, Scrum Master y Developers.</td></tr>
+ <tr><td>Product Goal</td><td>Estado futuro del producto que sirve como objetivo de largo plazo.</td></tr>
+ <tr><td>Product Backlog</td><td>Lista emergente y ordenada del trabajo necesario para mejorar el producto.</td></tr>
+ <tr><td>Sprint</td><td>Evento de duración fija de un mes o menos, contenedor de los demás eventos.</td></tr>
+ <tr><td>Sprint Goal</td><td>Objetivo único del Sprint que da coherencia y foco al trabajo.</td></tr>
+ <tr><td>Sprint Backlog</td><td>Sprint Goal, elementos seleccionados y plan para entregar el Incremento.</td></tr>
+ <tr><td>Incremento</td><td>Resultado concreto y utilizable que cumple la Definition of Done.</td></tr>
+ <tr><td>Definition of Done</td><td>Descripción formal del estado de calidad requerido para el Incremento.</td></tr>
+ <tr><td>Refinamiento</td><td>Actividad continua para dividir, aclarar, ordenar y estimar elementos del Product Backlog.</td></tr>
+ <tr><td>Impedimento</td><td>Situación que dificulta o bloquea el avance del equipo.</td></tr>
+ <tr><td>Stakeholder</td><td>Persona o grupo interesado o afectado por el producto.</td></tr>
+ </tbody></table></div>
+ <h3>Autoevaluación</h3>
+ <details><summary>1. ¿Cuáles son los tres pilares de Scrum?</summary><p>Transparencia, inspección y adaptación.</p></details>
+ <details><summary>2. ¿Quién es responsable de maximizar el valor del producto?</summary><p>El Product Owner.</p></details>
+ <details><summary>3. ¿Cuál es el propósito de la Daily Scrum?</summary><p>Inspeccionar el progreso hacia el Sprint Goal y adaptar el Sprint Backlog según sea necesario.</p></details>
+ <details><summary>4. ¿Qué diferencia hay entre Sprint Review y Sprint Retrospective?</summary><p>La Review inspecciona el resultado del Sprint y adapta el producto; la Retrospective inspecciona cómo trabajó el equipo y define mejoras.</p></details>
+ <details><summary>5. ¿Cuáles son los tres artefactos y sus compromisos?</summary><p>Product Backlog–Product Goal; Sprint Backlog–Sprint Goal; Incremento–Definition of Done.</p></details>
+ <details><summary>6. ¿Story Points equivalen a horas?</summary><p>No. Son una medida relativa de tamaño que algunos equipos utilizan para estimar.</p></details>
+ <h3>Referencias fundamentales</h3>
+ <ol>
+  <li>Schwaber, K. y Sutherland, J. (2020). <em>La Guía Scrum: La guía definitiva de Scrum, las reglas del juego</em>. <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">scrumguides.org</a>.</li>
+  <li>Beck, K. et al. (2001). <em>Manifesto for Agile Software Development</em>. <a href="https://agilemanifesto.org/iso/es/manifesto.html" target="_blank" rel="noopener">Manifiesto Ágil en español</a>.</li>
+  <li>Rubin, K. S. (2012). <em>Essential Scrum: A Practical Guide to the Most Popular Agile Process</em>. Addison-Wesley.</li>
+  <li>Kniberg, H. (2007). <em>Scrum and XP from the Trenches</em>. InfoQ.</li>
+ </ol>
+ 
+</section>
+<footer class="footer">Material de apoyo académico · Curso de Scrum · Documento HTML autocontenido con CSS, JavaScript y diagramas SVG.</footer>
+</main>
 </div>
-
-
-
-<footer>
-
-    Notas de Clase Ágiles &copy; 2026 - Universidad de Desarrollo
-
-</footer>
-
-
-
+<script>
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn?.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(link=>{
+ link.addEventListener('click',()=>sidebar.classList.remove('open'));
+});
+const sections=[...document.querySelectorAll('main section[id]')];
+const links=[...document.querySelectorAll('#nav a')];
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+  }
+ });
+},{rootMargin:'-18% 0px -70% 0px'});
+sections.forEach(section=>observer.observe(section));
+</script>
 </body>
-
 </html>
