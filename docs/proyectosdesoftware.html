@@ -1,299 +1,378 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notas de Clase: Proceso, Roles y Gestión - Análisis de Software</title>
-    <style>
-        :root { 
-            --color-primario: #00843D; /* Verde Institucional Politécnico JIC */
-            --color-secundario: #f2f2f2;
-            --color-texto: #333;
-            --color-acento: #e5ad06; /* Un dorado/amarillo sutil para acentos */
-            --fuente-titulo: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            --fuente-cuerpo: Arial, sans-serif;
-        }
-
-        body {
-            font-family: var(--fuente-cuerpo);
-            line-height: 1.6;
-            color: var(--color-texto);
-            margin: 0;
-            padding: 0;
-            background-color: #fff;
-        }
-
-        header {
-            background-color: var(--color-primario);
-            color: white;
-            padding: 2rem 10%;
-            border-bottom: 5px solid var(--color-acento);
-        }
-
-        header h1 {
-            margin: 0;
-            font-family: var(--fuente-titulo);
-            font-size: 2.2rem;
-        }
-
-        header p {
-            margin: 5px 0 0;
-            opacity: 0.9;
-            font-style: italic;
-        }
-
-        nav {
-            background: #f8f8f8;
-            padding: 10px 10%;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            display: flex;
-            gap: 20px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--color-primario);
-            font-weight: bold;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--color-acento);
-        }
-
-        main {
-            padding: 2rem 10%;
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        section {
-            margin-bottom: 4rem;
-            border-left: 4px solid var(--color-primario);
-            padding-left: 20px;
-        }
-
-        h2 {
-            color: var(--color-primario);
-            font-size: 1.8rem;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 10px;
-        }
-
-        h3 {
-            color: #444;
-            margin-top: 1.5rem;
-        }
-
-        .card-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .card {
-            background: var(--color-secundario);
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--color-primario);
-        }
-
-        .highlight {
-            background-color: #e8f5e9;
-            padding: 15px;
-            border-radius: 5px;
-            border-left: 5px solid var(--color-primario);
-            margin: 20px 0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        th {
-            background-color: var(--color-primario);
-            color: white;
-        }
-
-        footer {
-            background: #333;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-        }
-
-        /* Interactividad JS simple */
-        .interactive-box {
-            cursor: pointer;
-            padding: 10px;
-            background: #eee;
-            margin-top: 10px;
-            border-radius: 4px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .hidden-content {
-            display: none;
-            padding: 15px;
-            background: #fafafa;
-            border: 1px dashed var(--color-primario);
-            margin-top: 5px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notas de clase | Gestión de Proyectos de Software</title>
+<style>
+:root{
+  --azul:#174ea6; --azul2:#dbeafe; --rojo:#dc2626; --rojo2:#fee2e2;
+  --amarillo:#facc15; --amarillo2:#fef9c3; --tinta:#172033; --gris:#64748b;
+  --fondo:#f5f8fc; --blanco:#fff; --borde:#dbe3ef; --verde:#15803d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.62}
+.sidebar{position:fixed;inset:0 auto 0 0;width:270px;background:#102f62;color:#fff;padding:25px 18px;overflow-y:auto;z-index:10}
+.brand{font-size:1.05rem;font-weight:800;line-height:1.3;margin-bottom:8px}
+.brand small{display:block;font-size:.78rem;font-weight:400;color:#c8d8f4;margin-top:7px}
+.nav-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1.3px;color:#9fb9e7;margin:25px 10px 8px}
+nav a{display:block;color:#e8f0ff;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:.91rem;margin:3px 0}
+nav a:hover,nav a.active{background:#24549a;color:#fff}
+.main{margin-left:270px;padding:38px;max-width:1500px}
+.hero{background:linear-gradient(120deg,#174ea6,#2563eb);color:white;padding:38px;border-radius:18px;margin-bottom:28px;box-shadow:0 10px 25px #174ea622}
+.hero h1{font-size:2.2rem;line-height:1.15;margin:0 0 12px}
+.hero p{max-width:850px;color:#e8f0ff;margin:0}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.pill{background:#ffffff22;border:1px solid #ffffff55;border-radius:30px;padding:5px 12px;font-size:.82rem}
+section{background:var(--blanco);border:1px solid var(--borde);border-radius:15px;padding:30px;margin:24px 0;scroll-margin-top:20px;box-shadow:0 3px 12px #1e3a5f08}
+h2{font-size:1.65rem;color:var(--azul);margin:0 0 8px}
+h3{font-size:1.18rem;color:#173b70;margin:25px 0 8px}
+h4{margin:15px 0 5px;color:#253b5b}
+.lead{color:var(--gris);margin-top:0}
+.callout{border-left:5px solid var(--amarillo);background:var(--amarillo2);padding:14px 17px;border-radius:7px;margin:17px 0}
+.info{border-left:5px solid var(--azul);background:#eff6ff;padding:14px 17px;border-radius:7px;margin:17px 0}
+.warning{border-left:5px solid var(--rojo);background:#fff1f2;padding:14px 17px;border-radius:7px;margin:17px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--borde);border-radius:11px;padding:16px;background:#fbfdff}
+.card strong{color:var(--azul)}
+.diagram{background:#f8fbff;border:1px solid var(--borde);padding:20px;border-radius:12px;margin:18px 0;overflow-x:auto}
+.diagram-title{text-align:center;font-weight:700;color:#23436f;margin-bottom:14px}
+.flow{display:flex;align-items:stretch;justify-content:center;gap:9px;min-width:600px}
+.node{flex:1;text-align:center;padding:13px 9px;border-radius:9px;border:2px solid var(--azul);background:var(--azul2);font-weight:700;color:#173b70}
+.node.red{border-color:var(--rojo);background:var(--rojo2);color:#8b1e1e}
+.node.yellow{border-color:#d6a900;background:var(--amarillo2);color:#725800}
+.arrow{align-self:center;font-size:1.5rem;color:var(--gris);font-weight:bold}
+.cycle{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:9px;min-width:680px}
+.cycle .node{display:flex;align-items:center;justify-content:center;min-height:85px}
+.fourp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;min-width:650px}
+.fourp .node{min-height:130px;display:flex;flex-direction:column;justify-content:center}
+.fourp .big{font-size:2rem;display:block}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:.93rem}
+th,td{border:1px solid var(--borde);padding:10px;text-align:left;vertical-align:top}
+th{background:#eaf1fc;color:#183c72}
+ul,ol{padding-left:23px}
+li{margin:5px 0}
+.tag{display:inline-block;background:#eaf1fc;color:#174ea6;border-radius:5px;padding:2px 7px;font-size:.8rem;font-weight:700}
+.exercise{background:#f0fdf4;border:1px solid #bbf7d0;padding:17px;border-radius:10px;margin:18px 0}
+.exercise h4{color:var(--verde);margin-top:0}
+details{border:1px solid var(--borde);border-radius:8px;padding:12px 15px;margin:10px 0;background:#fff}
+summary{font-weight:700;color:#174ea6;cursor:pointer}
+.quiz button{border:0;background:var(--azul);color:#fff;padding:9px 13px;border-radius:7px;cursor:pointer}
+.quiz button:hover{background:#0f397b}
+.result{font-weight:700;margin-left:10px}
+footer{text-align:center;color:var(--gris);font-size:.85rem;padding:25px}
+.toplink{display:inline-block;margin-top:12px;color:var(--azul);font-weight:700;text-decoration:none}
+@media(max-width:850px){
+ .sidebar{position:relative;width:100%;height:auto;max-height:none;padding:17px}
+ nav{display:flex;overflow-x:auto;gap:5px}
+ nav a{white-space:nowrap}
+ .nav-label{display:none}
+ .main{margin:0;padding:18px}
+ .hero{padding:25px}
+ .hero h1{font-size:1.7rem}
+ section{padding:21px}
+}
+@media print{
+ .sidebar{display:none}.main{margin:0;padding:0;max-width:none}
+ body{background:white}.hero,section{box-shadow:none;break-inside:avoid}
+}
+</style>
 </head>
 <body>
+<aside class="sidebar">
+  <div class="brand">GESTIÓN DE PROYECTOS DE SOFTWARE
+    
+  </div>
+  <div class="nav-label">Contenido</div>
+  <nav id="menu">
+    <a href="#inicio" class="active">Presentación</a>
+    <a href="#unidad1">1. Fundamentos</a>
+    <a href="#unidad2">2. Las 4P</a>
+    <a href="#unidad3">3. Planificación</a>
+    <a href="#unidad4">4. Metodologías</a>
+    <a href="#unidad5">5. Seguimiento y control</a>
+    <a href="#unidad6">6. Dirección e integración</a>
+        
+  </nav>
+</aside>
 
-<header>
-    <h1>Análisis de Software</h1>
-    <p>Notas de Clase: Las 4 P's, Roles y Gestión de Proyectos</p>
-    <p>Ingeniería Informática - Politécnico Colombiano Jaime Isaza Cadavid</p>
+<main class="main">
+<header class="hero" id="inicio">
+  <h1>Gestión de Proyectos de Software</h1>
+  <p>Notas de clase</p>
+  
 </header>
 
-<nav>
-    <a href="#ps">Las 4 P's</a>
-    <a href="#roles">Roles del Equipo</a>
-    <a href="#gestion">Gestión de Proyectos</a>
-</nav>
 
-<main>
-    <section id="ps">
-        <h2>1. El Espectro del Desarrollo: Las 4 P's</h2>
-        <p>Para gestionar con éxito un proyecto de software, debemos entender que la ingeniería no es solo código; es un equilibrio entre cuatro dimensiones fundamentales:</p>
-        
-        <div class="card-container">
-            <div class="card">
-                <h3>Personal (People)</h3>
-                <p>Es el factor más importante. El éxito depende de la motivación, organización y habilidad de quienes participan (stakeholders, gestores y desarrolladores).</p>
-            </div>
-            <div class="card">
-                <h3>Producto (Product)</h3>
-                <p>El entregable final. Incluye el código, manuales, modelos y la satisfacción de los requisitos del cliente.</p>
-            </div>
-            <div class="card">
-                <h3>Proceso (Process)</h3>
-                <p>El marco de trabajo. Define la secuencia de pasos, hitos y entregables para que el desarrollo sea predecible y repetible.</p>
-            </div>
-            <div class="card">
-                <h3>Proyecto (Project)</h3>
-                <p>La planificación necesaria para controlar la complejidad. Incluye la estimación de tiempos y el control de riesgos.</p>
-            </div>
-        </div>
 
-        <div class="highlight">
-            <strong>Concepto Clave:</strong> El "Proceso de Software" no es una receta rígida, sino un marco adaptable que busca calidad y eficiencia.
-        </div>
-    </section>
+<section id="unidad1">
+<h2>1. Fundamentos de la gestión de proyectos de software</h2>
 
-    <section id="roles">
-        <h2>2. Roles en la Industria del Software</h2>
-        <p>En el ecosistema profesional, el trabajo se distribuye según especialidades para garantizar que cada aspecto del sistema sea atendido por expertos.</p>
-        
-        <table>
-            <thead>
-                <tr>
-                    <th>Rol</th>
-                    <th>Responsabilidad Principal</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Project Manager (PM)</strong></td>
-                    <td>Define el cronograma, gestiona recursos y elimina obstáculos para el equipo.</td>
-                </tr>
-                <tr>
-                    <td><strong>Analista de Requisitos</strong></td>
-                    <td>El puente entre el cliente y el equipo técnico. Traduce necesidades de negocio a especificaciones técnicas.</td>
-                </tr>
-                <tr>
-                    <td><strong>Arquitecto de Software</strong></td>
-                    <td>Toma las decisiones de alto nivel sobre la estructura del sistema (bases de datos, frameworks, infraestructura).</td>
-                </tr>
-                <tr>
-                    <td><strong>Desarrollador (Frontend/Backend)</strong></td>
-                    <td>Implementa la lógica y la interfaz siguiendo los estándares de codificación.</td>
-                </tr>
-                <tr>
-                    <td><strong>QA / Tester</strong></td>
-                    <td>Asegura la calidad mediante pruebas (unitarias, integración, estrés) para detectar errores antes del despliegue.</td>
-                </tr>
-                <tr>
-                    <td><strong>UX/UI Designer</strong></td>
-                    <td>Se enfoca en la experiencia del usuario y la estética funcional del producto.</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
+<h3>1.1 ¿Qué es un proyecto?</h3>
+<p>Un proyecto es un esfuerzo temporal que se realiza para crear un producto, servicio o resultado único. Tiene un inicio y un final, objetivos definidos, recursos limitados y condiciones de aceptación. Es temporal, aunque el producto construido pueda seguir utilizándose durante años.</p>
+<div class="grid">
+ <div class="card"><strong>Temporalidad</strong><p>Tiene una fecha de inicio y una condición de cierre.</p></div>
+ <div class="card"><strong>Unicidad</strong><p>Produce un resultado con características propias.</p></div>
+ <div class="card"><strong>Restricciones</strong><p>Opera con límites de alcance, tiempo, costo y recursos.</p></div>
+ <div class="card"><strong>Incertidumbre</strong><p>Puede enfrentar cambios, riesgos y conocimiento incompleto.</p></div>
+</div>
+<h3>1.2 Proyecto, producto y operación</h3>
+<table><tr><th>Concepto</th><th>Descripción</th><th>Ejemplo</th></tr>
+<tr><td>Proyecto</td><td>Esfuerzo temporal para crear o modificar una solución.</td><td>Construir una aplicación de inventario.</td></tr>
+<tr><td>Producto</td><td>Solución que genera valor y evoluciona a partir de necesidades.</td><td>La aplicación de inventario en uso.</td></tr>
+<tr><td>Operación</td><td>Actividades recurrentes que mantienen el servicio.</td><td>Atender usuarios, respaldar datos y monitorear la aplicación.</td></tr></table>
+<h3>1.3 ¿Por qué los proyectos de software son particulares?</h3>
+<ul>
+<li><strong>Intangibilidad:</strong> gran parte del producto no es visible físicamente; se representa mediante modelos, código y documentación.</li>
+<li><strong>Complejidad:</strong> los componentes se relacionan y pueden producir efectos no previstos.</li>
+<li><strong>Cambio frecuente:</strong> los usuarios descubren necesidades durante el desarrollo.</li>
+<li><strong>Dependencia del conocimiento:</strong> las habilidades del equipo influyen directamente en el resultado.</li>
+<li><strong>Obsolescencia tecnológica:</strong> plataformas, librerías y servicios pueden cambiar durante el proyecto.</li>
+</ul>
+<h3>1.4 Ciclo de vida del proyecto</h3>
+<div class="diagram"><div class="diagram-title">Fases generales de gestión de un proyecto</div>
+<div class="cycle">
+ <div class="node">1. Inicio<br><small>Necesidad y viabilidad</small></div>
+ <div class="node yellow">2. Planificación<br><small>Alcance, tiempo y recursos</small></div>
+ <div class="node">3. Ejecución<br><small>Construcción y coordinación</small></div>
+ <div class="node red">4. Seguimiento y control<br><small>Medir y corregir</small></div>
+ <div class="node yellow">5. Cierre<br><small>Aceptación y lecciones</small></div>
+</div>
+<p><small>El seguimiento y control ocurre durante todo el proyecto; no es una actividad reservada para el final.</small></p></div>
+<h3>1.5 Grupos de procesos y áreas de gestión</h3>
+<p>Una referencia como PMBOK organiza prácticas para gestionar proyectos. En software suelen ser relevantes la integración, alcance, cronograma, costos, calidad, recursos, comunicaciones, riesgos, adquisiciones e interesados. Estas áreas se relacionan: un cambio de alcance puede afectar tiempo, costo, calidad y capacidad del equipo.</p>
+<div class="callout"><strong>Idea clave:</strong> un proyecto exitoso no es simplemente uno que termina rápido. Debe entregar resultados útiles, aceptados por los interesados y sostenibles dentro de las restricciones acordadas.</div>
 
-    <section id="gestion">
-        <h2>3. Introducción a la Gestión de Proyectos</h2>
-        <p>La gestión de proyectos de software consiste en aplicar conocimientos, habilidades y herramientas para cumplir con los requisitos del cliente dentro de las restricciones acordadas.</p>
+</section>
 
-        <h3>Dimensiones de la Gestión:</h3>
-        
-        <h4>A. Gestión del Alcance (Scope)</h4>
-        <p>Define qué se incluye y qué NO se incluye en el proyecto. Evita el "Scope Creep" (crecimiento descontrolado de funciones).</p>
-        
-        <h4>B. Gestión del Tiempo</h4>
-        <p>Creación de cronogramas. Uso de técnicas como <em>Diagramas de Gantt</em> o <em>Burndown Charts</em> en metodologías ágiles.</p>
-        
-        <h4>C. Gestión de Costos</h4>
-        <p>Estimación de presupuesto. En software, el costo principal es el <strong>tiempo de talento humano</strong>.</p>
-        
-        <h4>D. Gestión de Riesgos</h4>
-        <p>Identificar qué podría salir mal (ej. renuncia de un líder técnico, cambio de tecnología) y crear planes de mitigación.</p>
-        
-        <div class="interactive-box" onclick="toggleContent()">¿Por qué fallan los proyectos de software? (Click para ver)</div>
-        <div id="hidden-reason" class="hidden-content">
-            <ul>
-                <li>Requisitos incompletos o cambiantes.</li>
-                <li>Falta de involucramiento del usuario.</li>
-                <li>Expectativas poco realistas de tiempo/costo.</li>
-                <li>Mala comunicación entre los roles.</li>
-            </ul>
-        </div>
-    </section>
+<section id="unidad2">
+<h2>2. Las 4P en la gestión de proyectos de software</h2>
+
+<div class="diagram"><div class="diagram-title">Las 4P del proyecto de software</div>
+<div class="fourp">
+ <div class="node"><span class="big">👥</span>PERSONAS<small>¿Quiénes hacen el trabajo?</small></div>
+ <div class="node red"><span class="big">📦</span>PRODUCTO<small>¿Qué se va a construir?</small></div>
+ <div class="node yellow"><span class="big">⚙️</span>PROCESO<small>¿Cómo se construirá?</small></div>
+ <div class="node"><span class="big">📅</span>PROYECTO<small>¿Cómo se coordina y controla?</small></div>
+</div></div>
+<h3>2.1 Personas (People)</h3>
+<p>Incluye a quienes participan o se ven afectados por el proyecto: equipo de desarrollo, líder o gerente, cliente, usuarios, patrocinador y especialistas. La gestión de personas busca que las responsabilidades sean claras y que exista colaboración.</p>
+<ul><li>Identificar roles, competencias y disponibilidad.</li><li>Asignar responsabilidades y autoridad para decidir.</li><li>Promover comunicación, confianza, liderazgo y resolución de conflictos.</li><li>Gestionar equipos presenciales, remotos o distribuidos.</li></ul>
+<p><strong>Ejemplo:</strong> en una aplicación de citas, el analista conversa con personal administrativo; el diseñador UX define flujos; los desarrolladores implementan; el equipo de pruebas verifica; el responsable del producto prioriza necesidades.</p>
+<h3>2.2 Producto (Product)</h3>
+<p>Es la solución que se construirá y el conjunto de necesidades que debe satisfacer. Antes de programar, se debe entender el problema, quién lo experimenta y qué valor espera recibir.</p>
+<ul><li>Definir propósito, objetivos y límites del producto.</li><li>Identificar usuarios y partes interesadas.</li><li>Especificar requisitos funcionales y no funcionales.</li><li>Establecer criterios de aceptación y restricciones técnicas.</li></ul>
+<div class="grid">
+ <div class="card"><strong>Requisito funcional</strong><p>Describe un servicio o comportamiento: “El usuario puede recuperar su contraseña”.</p></div>
+ <div class="card"><strong>Requisito no funcional</strong><p>Describe una cualidad o restricción: “La consulta debe responder en menos de dos segundos bajo la carga definida”.</p></div>
+</div>
+<h3>2.3 Proceso (Process)</h3>
+<p>Define las actividades, métodos, prácticas y entregables que guían el desarrollo. Puede adoptar un enfoque predictivo, iterativo, incremental o ágil. El proceso debe ajustarse al riesgo, tamaño, equipo y contexto del proyecto.</p>
+<ul><li>Definir actividades y secuencia de trabajo.</li><li>Establecer prácticas de análisis, diseño, codificación y pruebas.</li><li>Definir revisiones, estándares y entregables.</li><li>Establecer cómo se integran y liberan los incrementos.</li></ul>
+<h3>2.4 Proyecto (Project)</h3>
+<p>Corresponde a la gestión para lograr que el trabajo se complete: planificación, estimación, coordinación, seguimiento, gestión de riesgos, comunicación y control de cambios.</p>
+<h3>2.5 Integración de las 4P</h3>
+<p>Las 4P no son fases ni una secuencia. Son perspectivas simultáneas. Por ejemplo, agregar una función (producto) puede requerir nuevas habilidades (personas), cambiar el flujo de pruebas (proceso) y modificar el cronograma (proyecto).</p>
+
+</section>
+
+<section id="unidad3">
+<h2>3. Planificación y estimación de proyectos de software</h2>
+<p class="lead">Convertir una necesidad en un plan de trabajo viable, con alcance, actividades, tiempos, recursos y costos estimados.</p>
+<h3>3.1 Alcance y objetivos</h3>
+<p>El alcance establece qué incluye y qué no incluye el proyecto. Un objetivo debe expresar un resultado verificable. Es útil formular objetivos específicos, medibles, alcanzables, relevantes y delimitados en el tiempo (criterio SMART).</p>
+<div class="info"><strong>Ejemplo:</strong> “Implementar, en 12 semanas, un módulo web que permita registrar clientes, crear citas y consultar la agenda diaria, con pruebas de aceptación realizadas por cinco usuarios del área administrativa”.</div>
+<h3>3.2 Interesados (stakeholders)</h3>
+<p>Son personas, grupos u organizaciones que pueden afectar el proyecto, ser afectados por él o percibir que lo son. Se identifican sus necesidades, influencia, expectativas y estrategia de participación.</p>
+<table><tr><th>Interesado</th><th>Interés / expectativa</th><th>Participación</th></tr>
+<tr><td>Cliente o patrocinador</td><td>Valor, presupuesto y cumplimiento.</td><td>Aprueba objetivos y decisiones clave.</td></tr>
+<tr><td>Usuarios finales</td><td>Facilidad de uso y utilidad.</td><td>Validan flujos y entregables.</td></tr>
+<tr><td>Equipo técnico</td><td>Requisitos claros y condiciones de trabajo.</td><td>Estima, diseña, construye y prueba.</td></tr>
+<tr><td>Área de tecnología</td><td>Seguridad, integración y soporte.</td><td>Define restricciones y operación.</td></tr></table>
+<h3>3.3 Estimación de esfuerzo, duración y costo</h3>
+<ul><li><strong>Esfuerzo:</strong> cantidad de trabajo, por ejemplo, horas-persona.</li><li><strong>Duración:</strong> tiempo calendario requerido para completar una actividad.</li><li><strong>Costo:</strong> recursos económicos necesarios, como personal, infraestructura, licencias y servicios.</li></ul>
+<p>No deben confundirse: una tarea de 40 horas de esfuerzo no necesariamente dura cinco días si hay dependencias, disponibilidad parcial o incertidumbre.</p>
+<table><tr><th>Técnica</th><th>Uso</th><th>Consideración</th></tr>
+<tr><td>Juicio de expertos</td><td>Estimación basada en experiencia.</td><td>Depende del conocimiento y supuestos.</td></tr>
+<tr><td>Puntos de función</td><td>Estimar tamaño funcional desde lo que el sistema ofrece.</td><td>Requiere reglas de conteo y práctica.</td></tr>
+<tr><td>Puntos de historia</td><td>Estimación relativa de complejidad en equipos ágiles.</td><td>No equivalen directamente a horas.</td></tr>
+<tr><td>COCOMO</td><td>Estimación algorítmica de esfuerzo a partir del tamaño y factores del proyecto.</td><td>Depende de datos y calibración apropiados.</td></tr>
+<tr><td>Estimación análoga</td><td>Comparar con proyectos similares.</td><td>La similitud debe justificarse.</td></tr></table>
+<h3>3.4 Cronograma y recursos</h3>
+<p>El cronograma relaciona actividades, duración, responsables, dependencias e hitos. Puede representarse mediante un diagrama de Gantt. La asignación de recursos considera disponibilidad del equipo, infraestructura, herramientas, presupuesto y posibles cuellos de botella.</p>
+<div class="diagram"><div class="diagram-title">Ejemplo conceptual de cronograma</div>
+<table><tr><th>Actividad</th><th>Sem. 1</th><th>Sem. 2</th><th>Sem. 3</th><th>Sem. 4</th></tr>
+<tr><td>Análisis</td><td style="background:#93c5fd">●</td><td style="background:#93c5fd">●</td><td></td><td></td></tr>
+<tr><td>Diseño</td><td></td><td style="background:#fde047">●</td><td style="background:#fde047">●</td><td></td></tr>
+<tr><td>Construcción</td><td></td><td></td><td style="background:#86efac">●</td><td style="background:#86efac">●</td></tr>
+<tr><td>Pruebas y entrega</td><td></td><td></td><td></td><td style="background:#fca5a5">●</td></tr></table>
+<small>Esquema ilustrativo: en un plan real se especifican fechas, duración, responsables y dependencias.</small></div>
+
+</section>
+
+<section id="unidad4">
+<h2>4. Metodologías y marcos de trabajo para el desarrollo de software</h2>
+<p class="lead">Seleccionar y aplicar una forma de trabajo coherente con el producto, la incertidumbre, el equipo y las necesidades del cliente.</p>
+<h3>4.1 Enfoques de desarrollo</h3>
+<div class="grid">
+ <div class="card"><strong>Predictivo</strong><p>Planifica gran parte del trabajo por adelantado. Es útil cuando el alcance y las condiciones son relativamente estables.</p></div>
+ <div class="card"><strong>Iterativo</strong><p>Refina una solución mediante ciclos repetidos de aprendizaje y mejora.</p></div>
+ <div class="card"><strong>Incremental</strong><p>Entrega el producto en partes funcionales que agregan capacidades.</p></div>
+ <div class="card"><strong>Ágil</strong><p>Promueve entregas frecuentes, colaboración con el cliente y adaptación al cambio.</p></div>
+</div>
+<h3>4.2 Modelo en cascada</h3>
+<p>Organiza el trabajo en etapas secuenciales, como requisitos, diseño, implementación, pruebas y mantenimiento. Puede ser adecuado cuando los requisitos son estables, existe regulación o se requieren aprobaciones formales por fase. Su principal riesgo es detectar tarde que una interpretación inicial era incorrecta.</p>
+<div class="diagram"><div class="diagram-title">Flujo secuencial simplificado</div><div class="flow">
+<div class="node">Requisitos</div><div class="arrow">→</div><div class="node">Diseño</div><div class="arrow">→</div><div class="node">Código</div><div class="arrow">→</div><div class="node">Pruebas</div><div class="arrow">→</div><div class="node">Entrega</div>
+</div></div>
+<h3>4.3 Enfoques ágiles y manifiesto ágil</h3>
+<p>El enfoque ágil prioriza la entrega temprana y continua de valor, la colaboración con el cliente, la respuesta al cambio y la mejora frecuente. No significa ausencia de planificación, documentación o control; significa ajustar su nivel y forma para facilitar el aprendizaje y la entrega.</p>
+<h3>4.4 Scrum</h3>
+<p>Scrum es un marco de trabajo para abordar problemas complejos mediante ciclos cortos llamados Sprints. La Guía Scrum define responsabilidades, eventos y artefactos.</p>
+<div class="grid">
+ <div class="card"><strong>Responsabilidades</strong><p>Product Owner, Scrum Master y Developers.</p></div>
+ <div class="card"><strong>Eventos</strong><p>Sprint, Sprint Planning, Daily Scrum, Sprint Review y Sprint Retrospective.</p></div>
+ <div class="card"><strong>Artefactos</strong><p>Product Backlog, Sprint Backlog e Incremento.</p></div>
+</div>
+<div class="diagram"><div class="diagram-title">Ciclo de trabajo de un Sprint</div>
+<div class="flow">
+<div class="node">Product Backlog</div><div class="arrow">→</div><div class="node yellow">Planificación</div><div class="arrow">→</div><div class="node">Sprint<br>con Daily Scrum</div><div class="arrow">→</div><div class="node red">Incremento</div>
+</div>
+<div class="flow" style="margin-top:12px"><div class="node yellow">Retrospectiva y mejora</div><div class="arrow">←</div><div class="node">Revisión del Sprint</div></div>
+</div>
+<p>El Product Owner maximiza el valor del producto y gestiona la claridad y orden del Product Backlog. El Scrum Master ayuda a establecer Scrum y mejorar la efectividad. Los Developers construyen el incremento y organizan el trabajo del Sprint.</p>
+<h3>4.5 Kanban</h3>
+<p>Kanban visualiza el flujo de trabajo, limita el trabajo en curso (WIP) y ayuda a identificar bloqueos. Un tablero básico puede tener columnas “Por hacer”, “En progreso” y “Terminado”. Las políticas explícitas permiten saber cuándo una tarea puede avanzar.</p>
+<div class="diagram"><div class="diagram-title">Tablero Kanban ilustrativo</div><div class="grid">
+<div class="card"><strong>POR HACER</strong><p>Diseñar formulario</p><p>Definir permisos</p></div>
+<div class="card"><strong>EN PROGRESO · WIP 2</strong><p>Implementar agenda</p><p>Pruebas de API</p></div>
+<div class="card"><strong>TERMINADO</strong><p>Crear repositorio</p><p>Configurar entorno</p></div>
+</div></div>
+<h3>4.6 Historias de usuario y priorización</h3>
+<p>Una historia de usuario expresa una necesidad desde la perspectiva de quien obtiene valor. Plantilla habitual: “Como [tipo de usuario], quiero [capacidad], para [beneficio]”. Los criterios de aceptación hacen verificable cuándo está satisfecha.</p>
+<div class="info"><strong>Ejemplo:</strong> “Como paciente, quiero consultar las citas disponibles para elegir un horario”. Criterios: se muestran horarios libres; no se ofrecen horarios ocupados; la selección queda confirmada y se informa al usuario.</div>
+<h3>4.7 Herramientas de apoyo</h3>
+<p>Jira, Trello, GitHub Projects y Azure DevOps pueden apoyar la gestión de tareas, tableros, backlog, incidencias, repositorios y automatización. La herramienta no sustituye el método: debe configurarse de acuerdo con el proceso y las necesidades del equipo.</p>
+<div class="exercise"><h4>Actividad: seleccionar un enfoque</h4><p>Compara cascada, Scrum y Kanban para el proyecto transversal. Justifica la selección según estabilidad de requisitos, frecuencia de entregas, tamaño del equipo, participación del cliente y nivel de incertidumbre. Configura un tablero con tareas reales del proyecto.</p></div>
+</section>
+
+<section id="unidad5">
+<h2>5. Seguimiento, control y gestión de riesgos y calidad</h2>
+<p class="lead">Verificar si el proyecto avanza según lo acordado, anticipar problemas y tomar decisiones correctivas con información confiable.</p>
+<h3>5.1 Seguimiento y control</h3>
+<p>El seguimiento recoge información del estado real; el control compara los resultados con el plan y propone acciones. Se revisan alcance, cronograma, costos, calidad, riesgos y satisfacción de interesados.</p>
+<h3>5.2 Indicadores de desempeño (KPI)</h3>
+<table><tr><th>Indicador</th><th>Qué permite observar</th><th>Ejemplo</th></tr>
+<tr><td>Cumplimiento de hitos</td><td>Avance respecto a fechas planificadas.</td><td>Hitos cumplidos / hitos previstos.</td></tr>
+<tr><td>Trabajo completado</td><td>Entregables o tareas terminadas.</td><td>Historias aceptadas en un Sprint.</td></tr>
+<tr><td>Defectos</td><td>Problemas identificados en el producto.</td><td>Defectos abiertos por severidad.</td></tr>
+<tr><td>Tiempo de ciclo</td><td>Tiempo desde que inicia el trabajo hasta que termina.</td><td>Días por tarea completada.</td></tr>
+<tr><td>Variación de costos</td><td>Diferencia entre costo real y presupuestado.</td><td>Costo real menos costo planificado.</td></tr></table>
+<p>Los indicadores deben tener definición, fuente, periodicidad, responsable y umbral de interpretación. Medir demasiadas cosas sin utilizarlas para decidir genera carga y poco valor.</p>
+<h3>5.3 Gestión de riesgos</h3>
+<p>Un riesgo es un evento o condición incierta que, si ocurre, afecta positiva o negativamente los objetivos. En proyectos de software pueden aparecer riesgos técnicos, humanos, organizacionales, externos, de seguridad o de proveedores.</p>
+<div class="diagram"><div class="diagram-title">Proceso de gestión de riesgos</div><div class="flow">
+<div class="node">Identificar</div><div class="arrow">→</div><div class="node">Analizar</div><div class="arrow">→</div><div class="node yellow">Priorizar</div><div class="arrow">→</div><div class="node">Responder</div><div class="arrow">→</div><div class="node red">Monitorear</div>
+</div></div>
+<p>Una matriz sencilla prioriza según probabilidad e impacto. La valoración puede ser cualitativa (baja, media, alta) o cuantitativa, si existen datos suficientes.</p>
+<table><tr><th>Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Respuesta posible</th></tr>
+<tr><td>El usuario clave no está disponible.</td><td>Media</td><td>Alto</td><td>Programar validaciones y definir suplente.</td></tr>
+<tr><td>Servicio externo deja de responder.</td><td>Media</td><td>Alto</td><td>Monitoreo, reintentos y alternativa técnica.</td></tr>
+<tr><td>Rotación de un desarrollador.</td><td>Baja</td><td>Alto</td><td>Documentación, revisión de código y transferencia.</td></tr></table>
+<h3>5.4 Gestión de cambios</h3>
+<p>Los cambios deben registrarse, analizarse y aprobarse de acuerdo con el gobierno del proyecto. Antes de aceptar una nueva funcionalidad se evalúa su impacto en alcance, costo, tiempo, riesgos, arquitectura y calidad. En enfoques ágiles, la priorización del backlog permite adaptar el producto sin perder transparencia.</p>
+<h3>5.5 Calidad del software</h3>
+<p>La calidad se construye durante todo el ciclo de vida, no se “agrega” únicamente al final. Incluye adecuación funcional, rendimiento, seguridad, usabilidad, confiabilidad, mantenibilidad y compatibilidad, según el contexto y los requisitos.</p>
+<ul><li>Definir criterios de calidad y aceptación.</li><li>Realizar revisiones de requisitos, diseño y código.</li><li>Aplicar pruebas unitarias, integración, sistema y aceptación.</li><li>Automatizar verificaciones repetibles cuando sea viable.</li><li>Registrar defectos, causas y acciones preventivas.</li></ul>
+<h3>5.6 Integración y entrega continua (CI/CD)</h3>
+<p>La integración continua automatiza la integración frecuente de cambios y la ejecución de verificaciones. La entrega o despliegue continuo automatiza etapas para liberar versiones con mayor confiabilidad. CI/CD apoya la gestión al reducir errores manuales, ofrecer retroalimentación rápida y hacer visible el estado de construcción y pruebas.</p>
+<div class="diagram"><div class="diagram-title">Pipeline simplificado de CI/CD</div><div class="flow">
+<div class="node">Commit</div><div class="arrow">→</div><div class="node">Build</div><div class="arrow">→</div><div class="node yellow">Pruebas</div><div class="arrow">→</div><div class="node">Empaquetar</div><div class="arrow">→</div><div class="node red">Desplegar</div>
+</div></div>
+<h3>5.7 Comunicación, conflictos y cierre</h3>
+<p>El plan de comunicación define qué información se comparte, con quién, cuándo, por qué canal y quién es responsable. Los conflictos deben abordarse identificando intereses y hechos, facilitando acuerdos y escalando cuando sea necesario. En el cierre se obtiene aceptación, se entrega documentación, se libera al equipo y se registran lecciones aprendidas.</p>
+
+</section>
+
+<section id="unidad6">
+<h2>6. Gestión integral y dirección de proyectos de software</h2>
+<p class="lead">Integrar los elementos técnicos, humanos, económicos y organizacionales para dirigir un proyecto y comunicar sus resultados.</p>
+<h3>6.1 Liderazgo y dirección de equipos</h3>
+<p>Dirigir implica establecer objetivos, facilitar decisiones, resolver impedimentos, coordinar capacidades y promover un ambiente de colaboración. El liderazgo efectivo adapta su estilo a la experiencia del equipo, la urgencia y el contexto.</p>
+<ul><li>Comunicar expectativas y prioridades con claridad.</li><li>Delegar responsabilidades y acompañar sin microgestionar.</li><li>Facilitar acuerdos y resolver conflictos oportunamente.</li><li>Promover aprendizaje, diversidad de perspectivas y mejora continua.</li></ul>
+<h3>6.2 Equipos multidisciplinarios y distribuidos</h3>
+<p>Los proyectos pueden reunir perfiles de desarrollo, análisis, UX, pruebas, infraestructura, seguridad, negocio y gestión. En equipos distribuidos se deben acordar horarios de colaboración, canales, documentación, reglas de respuesta y mecanismos para tomar decisiones de manera asincrónica.</p>
+<h3>6.3 Negociación y toma de decisiones</h3>
+<p>Las decisiones deben apoyarse en objetivos, evidencia, restricciones y riesgos. Cuando hay solicitudes incompatibles, se negocian prioridades: por ejemplo, reducir alcance para cumplir una fecha, ampliar presupuesto para conservar alcance o modificar la fecha para proteger la calidad.</p>
+<h3>6.4 Proveedores y contratación tecnológica</h3>
+<p>La gestión de proveedores considera selección, acuerdos de servicio, entregables, propiedad intelectual, protección de datos, seguridad, soporte, continuidad y criterios de aceptación. Es importante evaluar la dependencia de servicios externos y prever alternativas ante interrupciones.</p>
+<h3>6.5 Viabilidad del proyecto</h3>
+<div class="grid">
+ <div class="card"><strong>Viabilidad técnica</strong><p>¿Existen tecnologías, conocimientos e infraestructura para construir y operar la solución?</p></div>
+ <div class="card"><strong>Viabilidad económica</strong><p>¿Los beneficios esperados justifican la inversión y los costos del ciclo de vida?</p></div>
+ <div class="card"><strong>Viabilidad operativa</strong><p>¿La organización puede adoptar, mantener y utilizar la solución?</p></div>
+</div>
+<p>También pueden evaluarse aspectos legales, de seguridad, privacidad, accesibilidad y sostenibilidad, de acuerdo con el dominio de aplicación.</p>
+<h3>6.6 Proyectos con inteligencia artificial y servicios en la nube</h3>
+<p>Estos proyectos agregan retos específicos: disponibilidad y calidad de datos, evaluación de modelos, explicabilidad, privacidad, costos variables de consumo, dependencia de proveedores, monitoreo y cambios en el comportamiento del sistema. La planificación debe contemplar validación con usuarios, evaluación de riesgos y supervisión posterior al despliegue.</p>
+<h3>6.7 Presentación de resultados</h3>
+<p>Un informe ejecutivo debe comunicar el objetivo, alcance entregado, estado de tiempo y costo, resultados de calidad, riesgos pendientes, decisiones relevantes, beneficios y recomendaciones. La presentación debe ajustarse a la audiencia: dirección necesita decisiones y resultados; el equipo técnico requiere detalles de arquitectura, pruebas y operación.</p>
+<h3>6.8 Caso integrador</h3>
+<p>El equipo presenta un proyecto de software desde su formulación hasta el plan de seguimiento. Debe demostrar coherencia entre problema, producto, 4P, alcance, EDT, cronograma, estimación, metodología, riesgos, calidad e indicadores.</p>
+<div class="exercise"><h4>Entregable final sugerido</h4><ol><li>Resumen ejecutivo y justificación.</li><li>Identificación de interesados y análisis de viabilidad.</li><li>Descripción del producto, alcance y requisitos.</li><li>Matriz de las 4P.</li><li>EDT, cronograma y estimación de recursos/costos.</li><li>Metodología y herramientas seleccionadas.</li><li>Matriz de riesgos y plan de calidad.</li><li>KPI, tablero de seguimiento y estrategia de comunicación.</li><li>Conclusiones, lecciones aprendidas y presentación final.</li></ol></div>
+</section>
+
+<section id="evaluacion">
+<h2>Autoevaluación</h2>
+<p class="lead">Selecciona una respuesta y comprueba tu comprensión de los conceptos principales.</p>
+<div class="quiz">
+ <details><summary>1. ¿Cuál afirmación describe mejor un proyecto?</summary>
+ <p>Un esfuerzo temporal que produce un resultado único y tiene objetivos y restricciones definidos.</p></details>
+ <details><summary>2. En las 4P, ¿qué dimensión responde a “cómo se construirá el software”?</summary>
+ <p><strong>Proceso.</strong> Define actividades, métodos, prácticas y entregables del desarrollo.</p></details>
+ <details><summary>3. ¿Cuál es la diferencia entre esfuerzo y duración?</summary>
+ <p>El esfuerzo mide cantidad de trabajo; la duración mide el tiempo calendario requerido.</p></details>
+ <details><summary>4. ¿Qué caracteriza a Scrum?</summary>
+ <p>El trabajo en Sprints, con responsabilidades, eventos y artefactos definidos en la Guía Scrum.</p></details>
+ <details><summary>5. ¿Para qué se limita el WIP en Kanban?</summary>
+ <p>Para controlar el trabajo en curso, hacer visibles los bloqueos y favorecer un flujo sostenible.</p></details>
+ <details><summary>6. ¿Qué debe hacerse ante una solicitud de cambio?</summary>
+ <p>Registrar y analizar su impacto sobre alcance, tiempo, costo, riesgos y calidad antes de decidir cómo incorporarla.</p></details>
+ <details><summary>7. ¿Por qué la calidad no debe dejarse solo para la fase final?</summary>
+ <p>Porque debe incorporarse en requisitos, diseño, construcción, revisiones, pruebas y operación para prevenir defectos y asegurar valor.</p></details>
+</div>
+
+
+<section>
+<h2>Referencias básicas para profundizar</h2>
+<ul>
+<li>Pressman, R. S., &amp; Maxim, B. R. <em>Software Engineering: A Practitioner's Approach</em>. McGraw-Hill. Referencia para ingeniería de software y el modelo de las 4P.</li>
+<li>Project Management Institute. <em>A Guide to the Project Management Body of Knowledge (PMBOK Guide)</em>. Referencia de principios y prácticas de dirección de proyectos.</li>
+<li>Schwaber, K., &amp; Sutherland, J. <em>The Scrum Guide</em> (2020). <a href="https://scrumguides.org/" target="_blank" rel="noopener">scrumguides.org</a>.</li>
+<li>Project Management Institute &amp; Agile Alliance. <em>Agile Practice Guide</em>. Orientaciones para enfoques ágiles e híbridos.</li>
+<li>Sommerville, I. <em>Software Engineering</em>. Pearson. Fundamentos de procesos y gestión de ingeniería de software.</li>
+</ul>
+</section>
+<footer>Material de apoyo académico · Gestión de Proyectos de Software</footer>
 </main>
-
-<footer>
-    <p>&copy; 2026 - Material de Apoyo Académico</p>
-    <p>Ingeniería Informática | Politécnico Colombiano Jaime Isaza Cadavid</p>
-</footer>
-
 <script>
-    function toggleContent() {
-        var x = document.getElementById("hidden-reason");
-        if (x.style.display === "block") {
-            x.style.display = "none";
-        } else {
-            x.style.display = "block";
-        }
+const links = [...document.querySelectorAll('#menu a')];
+const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
     }
+  });
+},{rootMargin:'-20% 0px -65% 0px'});
+sections.forEach(section => observer.observe(section));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',()=> {
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
 </script>
-
 </body>
 </html>
-"""
-
-with open("notas_analisis_software.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
